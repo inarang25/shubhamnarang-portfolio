@@ -152,16 +152,18 @@ INDEX = head('Shubham Narang | Data, AI and products','Shubham Narang, Digital T
 
     <article class="feature">
       <div class="txt">
-        <div class="mono">Consumer app · Baby care</div>
+        <div class="mono">Consumer app · Parenting &amp; fitness</div>
         <h3>nurchur.in</h3>
-        <p>A baby-care tracker for feeding, growth, medicine and diapers. Prototyped on Lovable to move fast, then moved to a stack I own and run myself.</p>
+        <p>An app for new parents. Baby logs for feeding, growth, medicine and diapers, plus guided fitness for the parent: short daily workouts, breathing exercises and week-by-week plans such as Strong Back, for back pain from lifting and feeding.</p>
+        <p>Prototyped on Lovable to move fast, then moved to a stack I own and run myself.</p>
         <div class="tags">React · Supabase · Vercel · Razorpay</div>
         <div class="row"><a class="btn ghost" href="https://nurchur.in" target="_blank" rel="noopener">Visit nurchur.in ↗</a></div>
       </div>
-      <a class="media phones" href="https://nurchur.in" target="_blank" rel="noopener" aria-label="Visit nurchur.in">
-        <img src="/images/tour/nurchur-1.webp" width="404" height="858" alt="nurchur.in home screen" loading="lazy">
-        <img src="/images/tour/nurchur-2.webp" width="404" height="858" alt="nurchur.in feeding patterns" loading="lazy">
-        <img src="/images/tour/nurchur-3.webp" width="404" height="858" alt="nurchur.in diaper mix and medicine timeline" loading="lazy">
+      <a class="media phones four" href="https://nurchur.in" target="_blank" rel="noopener" aria-label="Visit nurchur.in">
+        <img src="/images/tour/nurchur-1.webp" width="404" height="858" alt="nurchur.in baby log home screen" loading="lazy">
+        <img src="/images/tour/nurchur-2.webp" width="404" height="858" alt="nurchur.in feeding patterns chart" loading="lazy">
+        <img src="/images/tour/nurchur-fit-1.webp" width="404" height="858" alt="nurchur.in fitness home with today's workout and XP" loading="lazy">
+        <img src="/images/tour/nurchur-fit-2.webp" width="404" height="858" alt="nurchur.in guided workout: doorway chest stretch with timer" loading="lazy">
       </a>
     </article>
   </div>
