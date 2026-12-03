@@ -32,6 +32,14 @@ One site, one menu on every page: **Work · Writing · About**.
 - Copy rules: no em dashes anywhere on the site; don't repeat the same fact or figure on one page.
 - Rules for ProcessPro: say the company is fictional and data synthetic; money before GST; no employer named; private repo not linked. demand.ai is a pilot, so no accuracy figure.
 
+### Premium layer (December 2026)
+
+- **Covers:** each product has one composed cover in `images/covers/` (ProcessPro in a laptop on pale navy; nurchur.in as three phones on peach). Rendered from HTML at 1600×1000.
+- **Logo row:** single-colour logo masks in `images/logos/` (Mahindra, IBM, L&T, NMIMS, UPES), tinted with the text colour so they work in dark mode.
+- **CV:** `cv/Shubham_Narang_CV.pdf` is a web copy of the master CV from the private CV repo, **without the phone number**. Regenerate it whenever the master CV changes.
+- **Motion:** sections fade up on scroll; cross-page fades (View Transitions); hovering an analytics row shows a larger preview that follows the cursor (mouse only). All off under reduced-motion settings.
+- **Footer:** live local time in Chandigarh.
+
 ## The bigger picture: a personal twin
 
 Sections the site can grow into, each a page of its own:
