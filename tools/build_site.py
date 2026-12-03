@@ -57,13 +57,38 @@ FOOT='''<footer class="site-foot" id="contact">
       <a class="lnk" href="https://www.linkedin.com/in/shubhamnarang25" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="lnk" href="https://github.com/inarang25" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
-    <div class="base"><span>© 2026 Shubham Narang</span><span><a href="/">Work</a> · <a href="/writing">Writing</a> · <a href="/about">About</a></span></div>
+    <div class="base"><span>© 2026 Shubham Narang · <span id="clock">Chandigarh</span></span><span><a href="/">Work</a> · <a href="/writing">Writing</a> · <a href="/about">About</a></span></div>
   </div>
 </footer>
 <script>
 (function(){
   var h=document.getElementById('head');
   function s(){ h.classList.toggle('scrolled', window.scrollY>8); } s(); window.addEventListener('scroll', s, {passive:true});
+  /* local time in Chandigarh */
+  var k=document.getElementById('clock');
+  function tick(){ try{ k.textContent='Chandigarh, '+new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(new Date()).toLowerCase(); }catch(e){} }
+  tick(); setInterval(tick, 30000);
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* sections fade up as they enter */
+  var rv=document.querySelectorAll('.sec, .part, .feature, .site-foot');
+  if('IntersectionObserver' in window && !calm){
+    rv.forEach(function(el){ el.classList.add('reveal'); });
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ rv.forEach(function(el){ el.classList.add('in'); }); }, 3000);
+  }
+  /* a larger preview follows the cursor over rows that have one */
+  var rows=document.querySelectorAll('a.item.has-th');
+  if(rows.length && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !calm){
+    var pv=document.createElement('div'); pv.className='peek'; pv.setAttribute('aria-hidden','true'); pv.innerHTML='<img alt="">'; document.body.appendChild(pv);
+    var pi=pv.firstChild, x=0, y=0, tx=0, ty=0, on=false, raf=0;
+    function loop(){ x+=(tx-x)*.18; y+=(ty-y)*.18; pv.style.transform='translate('+x+'px,'+y+'px)'; raf=on||Math.abs(tx-x)>.5?requestAnimationFrame(loop):0; }
+    rows.forEach(function(r){
+      r.addEventListener('mouseenter', function(e){ pi.src=r.querySelector('.th').src; tx=x=e.clientX+24; ty=y=e.clientY-90; on=true; pv.classList.add('on'); if(!raf) raf=requestAnimationFrame(loop); });
+      r.addEventListener('mousemove', function(e){ tx=e.clientX+24; ty=e.clientY-90; });
+      r.addEventListener('mouseleave', function(){ on=false; pv.classList.remove('on'); });
+    });
+  }
   var c=document.getElementById('copy'); if(!c) return;
   c.addEventListener('click', function(){
     var e=c.getAttribute('data-email');
@@ -120,7 +145,18 @@ INDEX = head('Shubham Narang | Data, AI and products','Shubham Narang, Digital T
     <p class="rise d2">I lead enterprise data and AI work at Mahindra Group. Earlier at IBM and Larsen &amp; Toubro.</p>
     <div class="row rise d3">
       <a class="btn" href="#work">See the work</a>
-      <a class="lnk" href="/about">About me →</a>
+      <a class="lnk" href="/cv/Shubham_Narang_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+      <a class="lnk plain" href="/about">About me →</a>
+    </div>
+    <div class="logos rise d3" aria-label="Experience and education">
+      <span class="mono">Experience &amp; education</span>
+      <ul>
+        <li><span class="logo" style="--w:6.8;-webkit-mask-image:url(/images/logos/mahindra.png);mask-image:url(/images/logos/mahindra.png)" role="img" aria-label="Mahindra Group"></span></li>
+        <li><span class="logo" style="--w:2.56;-webkit-mask-image:url(/images/logos/ibm.png);mask-image:url(/images/logos/ibm.png)" role="img" aria-label="IBM"></span></li>
+        <li><span class="logo" style="--w:2.6;-webkit-mask-image:url(/images/logos/lt.png);mask-image:url(/images/logos/lt.png)" role="img" aria-label="Larsen &amp; Toubro"></span></li>
+        <li><span class="logo" style="--w:2.75;-webkit-mask-image:url(/images/logos/nmims.png);mask-image:url(/images/logos/nmims.png)" role="img" aria-label="NMIMS"></span></li>
+        <li><span class="logo" style="--w:3.16;-webkit-mask-image:url(/images/logos/upes.png);mask-image:url(/images/logos/upes.png)" role="img" aria-label="UPES"></span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -147,7 +183,7 @@ INDEX = head('Shubham Narang | Data, AI and products','Shubham Narang, Digital T
         </div>
         <div class="note">Sample run on a fictional company. All data is synthetic.</div>
       </div>
-      <a class="media" href="/work/processpro" aria-label="ProcessPro case study"><img src="/images/processpro/process_explorer.webp" width="1440" height="900" alt="ProcessPro process map of 1,208 purchase orders"></a>
+      <a class="media cover" href="/work/processpro" aria-label="ProcessPro case study"><img src="/images/covers/processpro.webp" width="1600" height="1000" alt="ProcessPro process map of 1,208 purchase orders, shown on a laptop"></a>
     </article>
 
     <article class="feature">
@@ -159,12 +195,7 @@ INDEX = head('Shubham Narang | Data, AI and products','Shubham Narang, Digital T
         <div class="tags">React · Supabase · Vercel · Razorpay</div>
         <div class="row"><a class="btn ghost" href="https://nurchur.in" target="_blank" rel="noopener">Visit nurchur.in ↗</a></div>
       </div>
-      <a class="media phones four" href="https://nurchur.in" target="_blank" rel="noopener" aria-label="Visit nurchur.in">
-        <img src="/images/tour/nurchur-1.webp" width="404" height="858" alt="nurchur.in baby log home screen" loading="lazy">
-        <img src="/images/tour/nurchur-2.webp" width="404" height="858" alt="nurchur.in feeding patterns chart" loading="lazy">
-        <img src="/images/tour/nurchur-fit-1.webp" width="404" height="858" alt="nurchur.in fitness home with today's workout and XP" loading="lazy">
-        <img src="/images/tour/nurchur-fit-2.webp" width="404" height="858" alt="nurchur.in guided workout: doorway chest stretch with timer" loading="lazy">
-      </a>
+      <a class="media cover" href="https://nurchur.in" target="_blank" rel="noopener" aria-label="Visit nurchur.in"><img src="/images/covers/nurchur.webp" width="1600" height="1000" alt="Three nurchur.in screens: baby log home, fitness home with today's workout, and a guided workout timer" loading="lazy"></a>
     </article>
   </div>
 </section>
@@ -438,6 +469,7 @@ ABOUT = head('About | Shubham Narang','About Shubham Narang: background, career,
       <p class="rise d2">I'm Shubham. I work on enterprise data and AI: getting a large business to agree on its numbers and putting them in front of the people who decide. Outside work I build products of my own, end to end.</p>
       <div class="row rise d3">
         <a class="btn" href="/#work">See the work</a>
+        <a class="lnk" href="/cv/Shubham_Narang_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
       </div>
     </div>
     <figure class="pop rise d1">
