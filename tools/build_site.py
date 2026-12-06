@@ -1,4 +1,4 @@
-"""Builds index.html, writing.html, about.html, work/processpro.html, work/mrp.html and 404.html from shared header/footer parts."""
+"""Builds index.html, writing.html, about.html, work/processpro.html, work/planpro.html and 404.html from shared header/footer parts."""
 import sys, html
 ROOT=sys.argv[1]
 SITE='https://www.shubhamnarang.in'
@@ -188,8 +188,8 @@ INDEX = head('Shubham Narang | Data, AI and products','Shubham Narang, Digital T
 
     <article class="feature">
       <div class="txt">
-        <div class="mono">Material planning · Pharma manufacturing</div>
-        <h3>MRP Planner</h3>
+        <div class="mono">Material planning (MRP) · Pharma manufacturing</div>
+        <h3>PlanPro</h3>
         <p>Works out what a pharma plant must make and buy, how much and when: every pack exploded into batches and kilograms, netted against stock it may actually use, and this week's shortages sent into buying as purchase orders.</p>
         <div class="kpis">
           <div><b>₹28.1 Cr</b><span>buying planned</span></div>
@@ -197,12 +197,12 @@ INDEX = head('Shubham Narang | Data, AI and products','Shubham Narang, Digital T
           <div><b>17 / 17</b><span>broken rules caught</span></div>
         </div>
         <div class="row">
-          <a class="btn" href="/work/mrp">Read the case study →</a>
+          <a class="btn" href="/work/planpro">Read the case study →</a>
           <a class="lnk" href="https://mrp.shubhamnarang.in/" target="_blank" rel="noopener">Live app ↗</a>
         </div>
         <div class="note">Sample run on a fictional company. All data is synthetic.</div>
       </div>
-      <a class="media cover" href="/work/mrp" aria-label="MRP Planner case study"><img src="/images/covers/mrp.webp" width="1600" height="1000" alt="MRP Planner capacity heatmap of eleven work centres over 52 weeks, shown on a laptop" loading="lazy"></a>
+      <a class="media cover" href="/work/planpro" aria-label="PlanPro case study"><img src="/images/covers/mrp.webp" width="1600" height="1000" alt="PlanPro capacity heatmap of eleven work centres over 52 weeks, shown on a laptop" loading="lazy"></a>
     </article>
 
     <article class="feature">
@@ -465,15 +465,15 @@ PP = head('ProcessPro case study | Shubham Narang','ProcessPro is a process-mini
 ''' + FOOT
 
 MRP_APP = 'https://mrp.shubhamnarang.in/'
-MRP = head('MRP Planner case study | Shubham Narang','MRP Planner works out what a pharma plant must make and buy, how much and when, nets against stock it may actually use, and sends the shortages into buying.','/work/mrp') + header('work') + f'''
+MRP = head('PlanPro case study | Shubham Narang','PlanPro works out what a pharma plant must make and buy, how much and when, nets against stock it may actually use, and sends the shortages into buying.','/work/planpro') + header('work') + f'''
 <main>
 
 <section class="case-head">
   <div class="wrap">
     <a class="back" href="/#work">← All work</a>
     <div class="mono rise" style="margin-top:20px">Case study · Product · Material planning, pharma manufacturing</div>
-    <h1 class="rise d1">MRP Planner</h1>
-    <p class="lede rise d2">MRP Planner works out what a pharma plant must make and buy, how much and when. It explodes every pack into batches and kilograms, counts only the stock the plant may actually use, and sends this week's shortages into buying as purchase orders.</p>
+    <h1 class="rise d1">PlanPro</h1>
+    <p class="lede rise d2">PlanPro works out what a pharma plant must make and buy, how much and when. It explodes every pack into batches and kilograms, counts only the stock the plant may actually use, and sends this week's shortages into buying as purchase orders.</p>
     <div class="row rise d3">
       <a class="btn" href="{MRP_APP}" target="_blank" rel="noopener">Open the live app ↗</a>
       <a class="lnk" href="#findings">Jump to the findings</a>
@@ -483,7 +483,7 @@ MRP = head('MRP Planner case study | Shubham Narang','MRP Planner works out what
 </section>
 
 <div class="wrap">
-  {mshot('overview','Overview','One plan run: what is still to buy, what to make, the actions for Monday and what went to buying this week.','MRP Planner overview: ₹26.05 crore still to buy, 630 production orders, 92 actions, ₹2.02 crore sent to buying')}
+  {mshot('overview','Overview','One plan run: what is still to buy, what to make, the actions for Monday and what went to buying this week.','PlanPro overview: ₹26.05 crore still to buy, 630 production orders, 92 actions, ₹2.02 crore sent to buying')}
   <div class="figs" style="margin-top:40px" aria-label="Headline numbers">
     <div><b>₹28.1 Cr</b><span>of buying planned · 515 purchase proposals over 52 weeks</span></div>
     <div><b>630</b><span>production orders for packing and bulk</span></div>
@@ -725,6 +725,6 @@ ABOUT = head('About | Shubham Narang','About Shubham Narang: background, career,
 </main>
 """ + FOOT
 
-for path,content in [('about.html',ABOUT),('index.html',INDEX),('writing.html',WRITING),('work/processpro.html',PP),('work/mrp.html',MRP),('404.html',NF)]:
+for path,content in [('about.html',ABOUT),('index.html',INDEX),('writing.html',WRITING),('work/processpro.html',PP),('work/planpro.html',MRP),('404.html',NF)]:
     open(f'{ROOT}/{path}','w',encoding='utf-8').write(content)
     print(path,len(content))
