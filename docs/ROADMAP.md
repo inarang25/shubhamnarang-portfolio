@@ -10,6 +10,7 @@ One site, one menu on every page: **Work · Writing · About**.
 |---|---|---|
 | `/` | `index.html` | Home: short intro, impact figures, then projects by category. |
 | `/work/processpro` | `work/processpro.html` | ProcessPro case study. New case studies go in `work/`. |
+| `/work/planpro` | `work/planpro.html` | PlanPro (MRP) case study. `/work/mrp` redirects here. |
 | `/writing` | `writing.html` | Blog index (empty for now). Posts will live at `/writing/<slug>`. |
 | `/about` | `about.html` | Background, career, education, skills, certifications, in the same layout as the rest; pop art kept to the portrait panel, speech bubble and yellow highlights. `/builder` redirects here. |
 | anything else | `404.html` | Not-found page. |
@@ -17,7 +18,7 @@ One site, one menu on every page: **Work · Writing · About**.
 ### Home page structure
 
 1. **Intro** — who I am in one sentence, one line of background. Impact figures sit on each project row, not in a separate strip (no repetition).
-3. **01 Products** — ProcessPro (flagship, links to its case study), nurchur.in.
+3. **01 Products** — ProcessPro and PlanPro (each links to its case study), nurchur.in.
 4. **02 Enterprise transformation** — Project Vihan, demand.ai (pilot), IBM, L&T.
 5. **03 Analytics studies** — dashboard studies.
 6. **04 Data science & experiments** — models, tests, process mining.

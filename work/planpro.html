@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlanPro case study | Shubham Narang</title>
+<meta name="description" content="PlanPro works out what a pharma plant must make and buy, how much and when, nets against stock it may actually use, and sends the shortages into buying.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.shubhamnarang.in/work/planpro">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/portrait.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shubham Narang">
+<meta property="og:url" content="https://www.shubhamnarang.in/work/planpro">
+<meta property="og:title" content="PlanPro case study | Shubham Narang">
+<meta property="og:description" content="PlanPro works out what a pharma plant must make and buy, how much and when, nets against stock it may actually use, and sends the shortages into buying.">
+<meta property="og:image" content="https://www.shubhamnarang.in/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.shubhamnarang.in/images/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-head" id="head">
+  <div class="wrap">
+    <a class="name" href="/">Shubham Narang</a>
+    <nav aria-label="Main">
+      <a href="/#work" aria-current="page">Work</a>
+      <a href="/writing">Writing</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="case-head">
+  <div class="wrap">
+    <a class="back" href="/#work">← All work</a>
+    <div class="mono rise" style="margin-top:20px">Case study · Product · Material planning, pharma manufacturing</div>
+    <h1 class="rise d1">PlanPro</h1>
+    <p class="lede rise d2">PlanPro works out what a pharma plant must make and buy, how much and when. It explodes every pack into batches and kilograms, counts only the stock the plant may actually use, and sends this week's shortages into buying as purchase orders.</p>
+    <div class="row rise d3">
+      <a class="btn" href="https://mrp.shubhamnarang.in/" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="lnk" href="#findings">Jump to the findings</a>
+    </div>
+    <div class="banner"><i></i>Aravelle Formulations is a fictional company. All data is synthetic, generated for this project.</div>
+  </div>
+</section>
+
+<div class="wrap">
+  <figure class="shot"><a href="/images/mrp/overview.png" target="_blank" rel="noopener"><img src="/images/mrp/overview.webp" width="1440" height="900" alt="PlanPro overview: ₹26.05 crore still to buy, 630 production orders, 92 actions, ₹2.02 crore sent to buying" loading="lazy"></a><figcaption><b>Overview.</b> One plan run: what is still to buy, what to make, the actions for Monday and what went to buying this week.</figcaption></figure>
+  <div class="figs" style="margin-top:40px" aria-label="Headline numbers">
+    <div><b>₹28.1 Cr</b><span>of buying planned · 515 purchase proposals over 52 weeks</span></div>
+    <div><b>630</b><span>production orders for packing and bulk</span></div>
+    <div><b>₹19.1 L</b><span>of stock on the shelf the plan refused to count</span></div>
+    <div><b>₹2.02 Cr</b><span>sent to buying this week as 18 purchase orders</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section class="part">
+  <div class="mono">The problem</div>
+  <div>
+    <h2>ProcessPro showed how a company buys. Planning answers the question that comes first: what to buy.</h2>
+    <p>A plant forecasts how many packs the market will take. Everything inside the pack, from the tablets to the API, cartons and foil, has to be calculated from that number, week by week, against stock and orders already placed. That calculation is material requirements planning (MRP).</p>
+    <p>The arithmetic is simple. Pharma is what breaks it: stock that is on the shelf but not yet released by Quality, materials that expire, batch sizes fixed when the process was validated, penicillin that may not share a room with anything else, government tenders that may or may not come, and new artwork that makes old cartons scrap.</p>
+    <p class="quote">The maths is the easy part. The hard part is knowing which stock is real.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">The company</div>
+  <div>
+    <h2>The same fictional plant as ProcessPro, now planned a year ahead.</h2>
+    <p>Aravelle Formulations makes tablets and capsules near Ahmedabad: 9 finished packs (one only for government tenders), 6 bulk products and 52 purchased materials, on 11 work centres, four of them a separate penicillin block. It runs on the same Odoo ERP whose buying ProcessPro mines.</p>
+    <ol class="steps">
+      <li><b>Demand</b>A 52-week forecast by therapy, consumed by distributor orders; export contracts; tenders only when won.</li>
+      <li><b>Stock that counts</b>Released stock now, quarantine from its release date, never stock on hold, rejected or past its shelf life.</li>
+      <li><b>Bill of materials</b>Pack into bulk, bulk into API and excipients, with batch yield, losses and API potency.</li>
+      <li><b>Lot size and timing</b>Whole validated batches; vendor minimums capped by shelf life; lead time = vendor + import + QC release.</li>
+      <li><b>Can the plant do it</b>Hours per work centre and week, changeovers, a separate penicillin block.</li>
+      <li><b>Monday morning</b>Every exception becomes an action with an owner: expedite, postpone, cancel, approve, retest.</li>
+      <li><b>Into buying</b>Requisitions by the planner, purchase orders by the buyer, approval at ₹10 lakh: the process ProcessPro mines.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">The approach</div>
+  <div>
+    <h2>Plan first, then execute in the ERP, then check against the plan.</h2>
+    <p>Odoo Community has no MRP run, so I wrote the planning engine myself and kept the ERP as the system of record: it reads Odoo, and writes back only through the same business actions a person would use.</p>
+    <ol class="steps">
+      <li><b>Set up the plant</b>Products, two-level bills of materials, operations and work centres, a go-live stock take, and a week in the warehouse: receipts into quarantine, a rejected batch, holds and retest dates.<small>Odoo 17 · PostgreSQL · Docker</small></li>
+      <li><b>Plan the demand</b>Seasonal forecasts by therapy, distributor orders, export contracts and a tender register, all from seeded settings.<small>Python</small></li>
+      <li><b>Run MRP</b>Netting batch by batch, lot sizing, backward scheduling, exception messages, rough-cut capacity and a tender what-if.<small>Python · pandas · SQL</small></li>
+      <li><b>Release</b>This week's proposals become requisitions raised by the planner and purchase orders created by the buyers, marked with the run.<small>Odoo XML-RPC</small></li>
+      <li><b>Show</b>A seven-page app: overview, Monday list, demand, one material day by day, capacity, into buying, decisions.<small>Streamlit · Altair</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">The product</div>
+  <div>
+    <h2>What the planner looks like.</h2>
+    <div class="grid2">
+      <figure class="shot"><a href="/images/mrp/monday.png" target="_blank" rel="noopener"><img src="/images/mrp/monday.webp" width="1440" height="900" alt="Monday-morning list: 92 actions this week, by owner" loading="lazy"></a><figcaption><b>Monday list.</b> Every exception as an action with an owner, urgent first.</figcaption></figure>
+      <figure class="shot"><a href="/images/mrp/material.png" target="_blank" rel="noopener"><img src="/images/mrp/material.webp" width="1440" height="900" alt="Amoxicillin API: 1,775 kg released, 575 kg not counted, shortage until new stock arrives" loading="lazy"></a><figcaption><b>One material.</b> Stock, needs and orders day by day; stock on hold is shown but never counted.</figcaption></figure>
+      <figure class="shot"><a href="/images/mrp/capacity.png" target="_blank" rel="noopener"><img src="/images/mrp/capacity.webp" width="1440" height="900" alt="Capacity heatmap of eleven work centres over 52 weeks" loading="lazy"></a><figcaption><b>Capacity.</b> Load per work centre and week. The blister lines overflow in the monsoon; the penicillin block sits mostly idle.</figcaption></figure>
+      <figure class="shot"><a href="/images/mrp/demand.png" target="_blank" rel="noopener"><img src="/images/mrp/demand.webp" width="1440" height="900" alt="Weekly forecast of three products over 52 weeks" loading="lazy"></a><figcaption><b>Demand.</b> Fever and infection medicines follow the monsoon; chronic medicines stay flat. Orders consume the forecast.</figcaption></figure>
+    </div>
+    <div style="margin-top:20px"><figure class="shot"><a href="/images/mrp/buying.png" target="_blank" rel="noopener"><img src="/images/mrp/buying.webp" width="1440" height="900" alt="Purchase orders created from this week's MRP proposals" loading="lazy"></a><figcaption><b>Into buying.</b> This week: 36 requisitions became 18 purchase orders; orders of ₹10 lakh or more wait for the Purchase Head.</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="part" id="findings">
+  <div class="mono">The findings</div>
+  <div>
+    <h2>What a year's plan showed.</h2>
+    <p>Run of 29 November 2026. All amounts are before GST. Planning settings such as yields, QC days and shift patterns are realistic estimates, stated openly in the project.</p>
+    <div class="loss">
+      <div><b class="big">₹19.1 L</b><span class="h">Stock not counted</span><dl>
+        <div><dt>Batches on hold or rejected</dt><dd>3</dd></div>
+        <div><dt>Amoxicillin API on hold</dt><dd>575 kg</dd></div>
+        <div><dt>Shortage it created</dt><dd>from 30 Nov</dd></div></dl></div>
+      <div><b class="big">92</b><span class="h">Actions for Monday</span><dl>
+        <div><dt>For buyers</dt><dd>74</dd></div>
+        <div><dt>Buyer and planner together</dt><dd>13</dd></div>
+        <div><dt>Approvals for the Purchase Head</dt><dd>5</dd></div></dl></div>
+      <div><b class="big">₹65.8 L</b><span class="h">Open tender, if won</span><dl>
+        <div><dt>Packs over three deliveries</dt><dd>2 lakh</dd></div>
+        <div><dt>To order before the result</dt><dd>₹14.1 L</dd></div>
+        <div><dt>Of which tender-only</dt><dd>₹3.9 L</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">What I learned</div>
+  <div>
+    <h2>What the build taught me.</h2>
+    <div class="cards">
+      <div><b>Usable, not on hand</b>Quarantine is supply with a date, not stock. QC cannot be rushed, only prioritised, so MRP has to plan around it.</div>
+      <div><b>Batch sizes must match</b>One Amoxicillin bulk batch gives 492,500 good capsules; a 5,000-pack packing batch needs 502,500. Packing 4,900 packs lets one bulk batch fill one packing batch.</div>
+      <div><b>Expiry is decided at ordering time</b>When a vendor's minimum is more than the plant can use before expiry, the tool orders it and shows the scrap, so the planner decides on the numbers.</div>
+      <div><b>Segregation has a price</b>The penicillin block runs at 10–20% of its hours. That idle capacity is the real cost of GMP segregation, and why companies run campaigns or outsource.</div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">How I know it's right</div>
+  <div>
+    <h2>Tests that are themselves tested.</h2>
+    <p>The engine is checked against hand-worked examples, Odoo is checked against the plan, and a rerun on the same day must propose nothing twice. Then I broke each planning rule in the code on purpose to prove a test catches it.</p>
+    <div class="figs" style="grid-template-columns:repeat(2,1fr)">
+      <div><b>17 / 17</b><span>planning rules, broken one at a time on purpose, caught by a failing test.</span></div>
+      <div><b>6 / 6</b><span>end-to-end checks: the plan regenerates identically, loading is idempotent, a new run equals the last, all 49 tests pass.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">For SAP readers</div>
+  <div>
+    <h2>Every object, mapped to SAP.</h2>
+    <div class="scroll"><table class="map">
+      <thead><tr><th>Step</th><th>Here</th><th>In SAP</th></tr></thead>
+      <tbody>
+        <tr><td>Forecast</td><td>Weekly forecast by product</td><td>Planned independent requirements · MD61</td></tr>
+        <tr><td>Orders consume forecast</td><td>Plan the larger of forecast and orders</td><td>Planning strategy 40</td></tr>
+        <tr><td>Recipe</td><td>Bill of materials and operations in Odoo</td><td>BOM CS01 · master recipe C201</td></tr>
+        <tr><td>MRP run</td><td>Planning engine reading Odoo</td><td>MD01 · stock/requirements list MD04</td></tr>
+        <tr><td>Stock status</td><td>Quarantine / Stock / On hold / Rejected</td><td>Quality inspection / unrestricted / blocked</td></tr>
+        <tr><td>Exceptions</td><td>Monday list</td><td>Exception messages · MD06</td></tr>
+        <tr><td>Capacity</td><td>Load per work centre and week</td><td>CM01 · CM25</td></tr>
+        <tr><td>Into buying</td><td>Requisition → purchase order</td><td>EBAN · ME59N · EKKO / EKPO</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">What it shows</div>
+  <div>
+    <h2>What this project demonstrates.</h2>
+    <div class="cards">
+      <div><b>Supply-chain planning</b>Demand, bills of materials, netting, lot sizing, lead times, exceptions and capacity.</div>
+      <div><b>Pharma operations</b>Quality status, shelf life, validated batches, penicillin segregation, tenders and artwork changes.</div>
+      <div><b>ERP implementation</b>Manufacturing set up in Odoo, every write through business actions as the real user, mapped to SAP.</div>
+      <div><b>Engineering discipline</b>Tests against hand-worked examples, and mutation checks that prove the tests work.</div>
+      <div><b>End-to-end ownership</b>From planning rules to purchase orders in the ERP and a live app.</div>
+    </div>
+    <div class="row" style="margin-top:28px">
+      <a class="btn" href="https://mrp.shubhamnarang.in/" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="lnk" href="/work/processpro">ProcessPro, the buying side →</a>
+      <a class="lnk" href="/#work">← All work</a>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div class="mono">Contact</div>
+    <h2>Got a problem worth seeing clearly?</h2>
+    <div class="row">
+      <button class="btn" type="button" id="copy" data-email="i.shubham25@gmail.com">i.shubham25@gmail.com</button>
+      <a class="lnk" href="https://www.linkedin.com/in/shubhamnarang25" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="lnk" href="https://github.com/inarang25" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="base"><span>© 2026 Shubham Narang · <span id="clock">Chandigarh</span></span><span><a href="/">Work</a> · <a href="/writing">Writing</a> · <a href="/about">About</a></span></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.getElementById('head');
+  function s(){ h.classList.toggle('scrolled', window.scrollY>8); } s(); window.addEventListener('scroll', s, {passive:true});
+  /* local time in Chandigarh */
+  var k=document.getElementById('clock');
+  function tick(){ try{ k.textContent='Chandigarh, '+new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(new Date()).toLowerCase(); }catch(e){} }
+  tick(); setInterval(tick, 30000);
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* sections fade up as they enter */
+  var rv=document.querySelectorAll('.sec, .part, .feature, .site-foot');
+  if('IntersectionObserver' in window && !calm){
+    rv.forEach(function(el){ el.classList.add('reveal'); });
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ rv.forEach(function(el){ el.classList.add('in'); }); }, 3000);
+  }
+  /* a larger preview follows the cursor over rows that have one */
+  var rows=document.querySelectorAll('a.item.has-th');
+  if(rows.length && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !calm){
+    var pv=document.createElement('div'); pv.className='peek'; pv.setAttribute('aria-hidden','true'); pv.innerHTML='<img alt="">'; document.body.appendChild(pv);
+    var pi=pv.firstChild, x=0, y=0, tx=0, ty=0, on=false, raf=0;
+    function loop(){ x+=(tx-x)*.18; y+=(ty-y)*.18; pv.style.transform='translate('+x+'px,'+y+'px)'; raf=on||Math.abs(tx-x)>.5?requestAnimationFrame(loop):0; }
+    rows.forEach(function(r){
+      r.addEventListener('mouseenter', function(e){ pi.src=r.querySelector('.th').src; tx=x=e.clientX+24; ty=y=e.clientY-90; on=true; pv.classList.add('on'); if(!raf) raf=requestAnimationFrame(loop); });
+      r.addEventListener('mousemove', function(e){ tx=e.clientX+24; ty=e.clientY-90; });
+      r.addEventListener('mouseleave', function(){ on=false; pv.classList.remove('on'); });
+    });
+  }
+  var c=document.getElementById('copy'); if(!c) return;
+  c.addEventListener('click', function(){
+    var e=c.getAttribute('data-email');
+    function done(){ c.textContent='Copied. Talk soon.'; setTimeout(function(){ c.textContent=e; }, 2200); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(e).then(done, function(){ location.href='mailto:'+e; }); } else { location.href='mailto:'+e; }
+  });
+})();
+</script>
+</body>
+</html>
