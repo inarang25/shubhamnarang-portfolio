@@ -1,4 +1,4 @@
-"""Builds index.html, writing.html, work/processpro.html and 404.html from shared header/footer parts."""
+"""Builds index.html, writing.html, work/processpro.html, work/fingenie.html and 404.html from shared header/footer parts."""
 import sys, html
 ROOT=sys.argv[1]
 SITE='https://www.shubhamnarang.in'
@@ -197,6 +197,22 @@ INDEX = head('Shubham Narang | Data, AI and products','Shubham Narang, Digital T
       </div>
       <a class="media cover" href="https://nurchur.in" target="_blank" rel="noopener" aria-label="Visit nurchur.in"><img src="/images/covers/nurchur.webp" width="1600" height="1000" alt="Three nurchur.in screens: baby log home, fitness home with today's workout, and a guided workout timer" loading="lazy"></a>
     </article>
+
+    <article class="feature">
+      <div class="txt">
+        <div class="mono">Personal finance · Phone app</div>
+        <h3>Fin Genie</h3>
+        <p>Shared household spending for two people on two phones. Bank SMS alerts are captured automatically through an iPhone Shortcut, so nobody types expenses in, and the home screen says what to act on: a budget about to overshoot, a new subscription, a habit worth cutting.</p>
+        <p>A Rule 1 investing helper for Indian stocks comes next.</p>
+        <div class="tags">React · TypeScript · Supabase · Vercel · iOS Shortcuts</div>
+        <div class="row">
+          <a class="btn" href="/work/fingenie">Read the case study →</a>
+          <a class="lnk" href="https://fingenie.shubhamnarang.in" target="_blank" rel="noopener">Live app ↗</a>
+        </div>
+        <div class="note">Screens show the app's demo mode with sample data.</div>
+      </div>
+      <a class="media cover" href="/work/fingenie" aria-label="Fin Genie case study"><img src="/images/covers/fingenie.webp" width="1600" height="1000" alt="Three Fin Genie screens: monthly summary, insights to act on, and a bank SMS turned into a transaction" loading="lazy"></a>
+    </article>
   </div>
 </section>
 
@@ -267,8 +283,8 @@ WRITING = head('Writing | Shubham Narang','Notes and essays by Shubham Narang on
 </main>
 ''' + FOOT
 
-def shot(name, title, cap, alt):
-    return f'<figure class="shot"><a href="/images/processpro/{name}.png" target="_blank" rel="noopener"><img src="/images/processpro/{name}.webp" width="1440" height="900" alt="{alt}" loading="lazy"></a><figcaption><b>{title}.</b> {cap}</figcaption></figure>'
+def shot(name, title, cap, alt, folder='processpro'):
+    return f'<figure class="shot"><a href="/images/{folder}/{name}.png" target="_blank" rel="noopener"><img src="/images/{folder}/{name}.webp" width="1440" height="900" alt="{alt}" loading="lazy"></a><figcaption><b>{title}.</b> {cap}</figcaption></figure>'
 
 PP = head('ProcessPro case study | Shubham Narang','ProcessPro is a process-mining tool for procurement: it rebuilds every purchase order from the ERP, checks it against the ideal process, and shows where buying breaks the rules and what it costs.','/work/processpro') + header('work') + f'''
 <main>
@@ -443,6 +459,131 @@ PP = head('ProcessPro case study | Shubham Narang','ProcessPro is a process-mini
 </main>
 ''' + FOOT
 
+FG_APP='https://fingenie.shubhamnarang.in'
+FG = head('Fin Genie case study | Shubham Narang','Fin Genie is a phone app for shared household spending: it reads bank SMS alerts through an iPhone Shortcut, files each payment, and says what to act on this month.','/work/fingenie') + header('work') + f'''
+<main>
+
+<section class="case-head">
+  <div class="wrap">
+    <a class="back" href="/#work">← All work</a>
+    <div class="mono rise" style="margin-top:20px">Case study · Product · Personal finance, India</div>
+    <h1 class="rise d1">Fin Genie</h1>
+    <p class="lede rise d2">Fin Genie is a phone app for a household's shared spending. It reads bank SMS alerts on its own, files each payment under a category, and tells two partners what to act on this month.</p>
+    <div class="row rise d3">
+      <a class="btn" href="{FG_APP}" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="lnk" href="#capture">How SMS capture works</a>
+    </div>
+    <div class="banner"><i></i>Screens show demo mode: a sample household with generated data, stored only in the browser.</div>
+  </div>
+</section>
+
+<div class="wrap">
+  {shot('overview','Home','The month so far, what to act on, and where the money went.','Fin Genie home screens: spending summary, insights to act on, and spending charts','fingenie')}
+  <div class="figs" style="margin-top:40px" aria-label="At a glance">
+    <div><b>4</b><span>ways in: bank SMS, a pasted SMS, by hand, or a statement CSV</span></div>
+    <div><b>8</b><span>kinds of insight, from budget pace to recurring charges</span></div>
+    <div><b>5</b><span>banks' SMS formats tested: HDFC, ICICI, SBI, Axis, Kotak</span></div>
+    <div><b>₹0</b><span>to run: free tiers of Supabase and Vercel</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section class="part">
+  <div class="mono">The problem</div>
+  <div>
+    <h2>Two people, two phones, several bank accounts, one household budget.</h2>
+    <p>Most couples can say what they earn. Far fewer can say where last month's money went, because spending is split across two people, a few accounts and a couple of cards, and nobody sees the whole picture until the statement arrives.</p>
+    <p>Expense apps ask you to type every payment in. That works for a week. After that the data has gaps, and an app with gaps can't tell you anything you'd act on.</p>
+    <p class="quote">The bank already writes down every payment. It sends it to your phone as an SMS.</p>
+  </div>
+</section>
+
+<section class="part" id="capture">
+  <div class="mono">How capture works</div>
+  <div>
+    <h2>From a bank SMS to a filed transaction, with nobody typing.</h2>
+    <p>An iPhone can't hand SMS to a web app directly, but the Shortcuts app can run an automation when a message arrives. Fin Genie uses that as its way in.</p>
+    <ol class="steps">
+      <li><b>Bank SMS</b>The bank sends an alert for a debit, a card spend or a credit.</li>
+      <li><b>iPhone Shortcut</b>An automation fires on messages that say debited, spent, sent or credited.<small>iOS Shortcuts</small></li>
+      <li><b>Ingest</b>It posts the text with that person's own key, which they can rotate in Settings.<small>Supabase Edge Function</small></li>
+      <li><b>Parse</b>Amount, merchant, account and date are read from the message.<small>TypeScript · unit tested</small></li>
+      <li><b>Categorise</b>Learned merchant rules first, then a keyword guess, otherwise it waits under Needs category.</li>
+      <li><b>Save and sync</b>The same alert posted twice is stored once. Both phones update live.<small>Postgres · Realtime</small></li>
+    </ol>
+    <p style="margin-top:24px"><strong>Knowing what to skip matters as much as reading.</strong> OTPs, reminders such as "will be debited", collect requests and failed transactions are ignored. So are credit-card bill payments, because the card spends were already counted when they happened.</p>
+    <div style="margin-top:20px">{shot('capture','Paste an SMS','Without the Shortcut, the same parser reads a pasted message and fills in amount, merchant and category.','A bank SMS pasted into Fin Genie and turned into a ₹250 Food &amp; Dining payment to Swiggy','fingenie')}</div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">The insights</div>
+  <div>
+    <h2>A dashboard that says what to do, not only what happened.</h2>
+    <p>The home screen leads with a short list of things to act on. Each one comes from a plain rule over your own history.</p>
+    <div class="cards">
+      <div><b>On pace to overshoot</b>A category's spend so far, plus what you usually spend in the rest of the month, against its budget. Based on the last three months, so rent on the 5th doesn't look like a crisis.</div>
+      <div><b>Category up</b>A category well above its usual level at the same point in the month.</div>
+      <div><b>Habits</b>The same merchant six or more times this month, with what skipping a quarter of those would save.</div>
+      <div><b>Large one-offs</b>A spend several times the category's typical amount that isn't a regular monthly payment.</div>
+      <div><b>Recurring charges</b>Same merchant, similar amount, about the same day, two months running. Shown as a yearly cost, with new ones flagged.</div>
+      <div><b>Savings rate</b>Income minus projected spend, over income. SIPs, FDs and other savings don't count as spending.</div>
+      <div><b>Safe to spend per day</b>Budget left divided by days left.</div>
+      <div><b>Needs a category</b>Unknown merchants from SMS or imports. Tag one once and every future payment to it is filed automatically.</div>
+    </div>
+    <div style="margin-top:28px">{shot('tracking','Activity and budgets','Every transaction with who paid, and each budget with a marker for where an even pace would be today.','Fin Genie activity list and budget screen','fingenie')}</div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">The stack</div>
+  <div>
+    <h2>A phone app without an app store.</h2>
+    <p>Fin Genie is a web app you add to the home screen from Safari. It installs like an app, runs full screen, and updates on every deploy.</p>
+    <div class="scroll"><table class="map">
+      <thead><tr><th>Layer</th><th>Choice</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>App</td><td>React, TypeScript, Tailwind, Recharts; installable PWA</td><td>One codebase for both iPhones, no review queue</td></tr>
+        <tr><td>Data and logins</td><td>Supabase Postgres, Mumbai region</td><td>Row-level security keeps each household's data to its own members</td></tr>
+        <tr><td>Live sync</td><td>Supabase Realtime</td><td>A payment one partner makes shows on the other's phone</td></tr>
+        <tr><td>SMS ingest</td><td>Supabase Edge Function</td><td>The Shortcut authenticates with a personal key only its owner can read</td></tr>
+        <tr><td>Hosting</td><td>Vercel, at fingenie.shubhamnarang.in</td><td>Every push to main deploys</td></tr>
+        <tr><td>Tests</td><td>Vitest</td><td>SMS parser, insight rules and statement import are tested as pure functions</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">What I learned</div>
+  <div>
+    <h2>What the build taught me.</h2>
+    <div class="cards">
+      <div><b>The best input is no input</b>Reading data that already exists beats asking busy people to type it in, however good the form is.</div>
+      <div><b>Monthly averages mislead</b>Spending is lumpy. Comparing against your own pattern at the same day of the month gives warnings you can trust.</div>
+      <div><b>Not every alert is spending</b>A card bill payment looks like a big debit, but counting it would count the same spends twice.</div>
+      <div><b>Office networks block more than you think</b>Where <code>*.supabase.co</code> is blocked, the app switches itself to a route through its own domain and checks for new entries every 30 seconds instead.</div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">What's next</div>
+  <div>
+    <h2>A Rule 1 investing helper for Indian stocks.</h2>
+    <p>The second half of Fin Genie applies Phil Town's Rule 1 method to NSE and BSE stocks: the 4Ms, the Big Five numbers, sticker and margin-of-safety price, Payback Time and the three technical tools.</p>
+    <div class="row" style="margin-top:28px">
+      <a class="btn" href="{FG_APP}" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="lnk" href="/#work">← All work</a>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+''' + FOOT
+
 NF = head('Page not found | Shubham Narang','This page does not exist.','/404',noindex=True) + header('') + '''
 <main>
 <section class="page-head" style="padding-bottom:0">
@@ -528,6 +669,6 @@ ABOUT = head('About | Shubham Narang','About Shubham Narang: background, career,
 </main>
 """ + FOOT
 
-for path,content in [('about.html',ABOUT),('index.html',INDEX),('writing.html',WRITING),('work/processpro.html',PP),('404.html',NF)]:
+for path,content in [('about.html',ABOUT),('index.html',INDEX),('writing.html',WRITING),('work/processpro.html',PP),('work/fingenie.html',FG),('404.html',NF)]:
     open(f'{ROOT}/{path}','w',encoding='utf-8').write(content)
     print(path,len(content))

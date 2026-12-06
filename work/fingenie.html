@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fin Genie case study | Shubham Narang</title>
+<meta name="description" content="Fin Genie is a phone app for shared household spending: it reads bank SMS alerts through an iPhone Shortcut, files each payment, and says what to act on this month.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.shubhamnarang.in/work/fingenie">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/portrait.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shubham Narang">
+<meta property="og:url" content="https://www.shubhamnarang.in/work/fingenie">
+<meta property="og:title" content="Fin Genie case study | Shubham Narang">
+<meta property="og:description" content="Fin Genie is a phone app for shared household spending: it reads bank SMS alerts through an iPhone Shortcut, files each payment, and says what to act on this month.">
+<meta property="og:image" content="https://www.shubhamnarang.in/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.shubhamnarang.in/images/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-head" id="head">
+  <div class="wrap">
+    <a class="name" href="/">Shubham Narang</a>
+    <nav aria-label="Main">
+      <a href="/#work" aria-current="page">Work</a>
+      <a href="/writing">Writing</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="case-head">
+  <div class="wrap">
+    <a class="back" href="/#work">← All work</a>
+    <div class="mono rise" style="margin-top:20px">Case study · Product · Personal finance, India</div>
+    <h1 class="rise d1">Fin Genie</h1>
+    <p class="lede rise d2">Fin Genie is a phone app for a household's shared spending. It reads bank SMS alerts on its own, files each payment under a category, and tells two partners what to act on this month.</p>
+    <div class="row rise d3">
+      <a class="btn" href="https://fingenie.shubhamnarang.in" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="lnk" href="#capture">How SMS capture works</a>
+    </div>
+    <div class="banner"><i></i>Screens show demo mode: a sample household with generated data, stored only in the browser.</div>
+  </div>
+</section>
+
+<div class="wrap">
+  <figure class="shot"><a href="/images/fingenie/overview.png" target="_blank" rel="noopener"><img src="/images/fingenie/overview.webp" width="1440" height="900" alt="Fin Genie home screens: spending summary, insights to act on, and spending charts" loading="lazy"></a><figcaption><b>Home.</b> The month so far, what to act on, and where the money went.</figcaption></figure>
+  <div class="figs" style="margin-top:40px" aria-label="At a glance">
+    <div><b>4</b><span>ways in: bank SMS, a pasted SMS, by hand, or a statement CSV</span></div>
+    <div><b>8</b><span>kinds of insight, from budget pace to recurring charges</span></div>
+    <div><b>5</b><span>banks' SMS formats tested: HDFC, ICICI, SBI, Axis, Kotak</span></div>
+    <div><b>₹0</b><span>to run: free tiers of Supabase and Vercel</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section class="part">
+  <div class="mono">The problem</div>
+  <div>
+    <h2>Two people, two phones, several bank accounts, one household budget.</h2>
+    <p>Most couples can say what they earn. Far fewer can say where last month's money went, because spending is split across two people, a few accounts and a couple of cards, and nobody sees the whole picture until the statement arrives.</p>
+    <p>Expense apps ask you to type every payment in. That works for a week. After that the data has gaps, and an app with gaps can't tell you anything you'd act on.</p>
+    <p class="quote">The bank already writes down every payment. It sends it to your phone as an SMS.</p>
+  </div>
+</section>
+
+<section class="part" id="capture">
+  <div class="mono">How capture works</div>
+  <div>
+    <h2>From a bank SMS to a filed transaction, with nobody typing.</h2>
+    <p>An iPhone can't hand SMS to a web app directly, but the Shortcuts app can run an automation when a message arrives. Fin Genie uses that as its way in.</p>
+    <ol class="steps">
+      <li><b>Bank SMS</b>The bank sends an alert for a debit, a card spend or a credit.</li>
+      <li><b>iPhone Shortcut</b>An automation fires on messages that say debited, spent, sent or credited.<small>iOS Shortcuts</small></li>
+      <li><b>Ingest</b>It posts the text with that person's own key, which they can rotate in Settings.<small>Supabase Edge Function</small></li>
+      <li><b>Parse</b>Amount, merchant, account and date are read from the message.<small>TypeScript · unit tested</small></li>
+      <li><b>Categorise</b>Learned merchant rules first, then a keyword guess, otherwise it waits under Needs category.</li>
+      <li><b>Save and sync</b>The same alert posted twice is stored once. Both phones update live.<small>Postgres · Realtime</small></li>
+    </ol>
+    <p style="margin-top:24px"><strong>Knowing what to skip matters as much as reading.</strong> OTPs, reminders such as "will be debited", collect requests and failed transactions are ignored. So are credit-card bill payments, because the card spends were already counted when they happened.</p>
+    <div style="margin-top:20px"><figure class="shot"><a href="/images/fingenie/capture.png" target="_blank" rel="noopener"><img src="/images/fingenie/capture.webp" width="1440" height="900" alt="A bank SMS pasted into Fin Genie and turned into a ₹250 Food &amp; Dining payment to Swiggy" loading="lazy"></a><figcaption><b>Paste an SMS.</b> Without the Shortcut, the same parser reads a pasted message and fills in amount, merchant and category.</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">The insights</div>
+  <div>
+    <h2>A dashboard that says what to do, not only what happened.</h2>
+    <p>The home screen leads with a short list of things to act on. Each one comes from a plain rule over your own history.</p>
+    <div class="cards">
+      <div><b>On pace to overshoot</b>A category's spend so far, plus what you usually spend in the rest of the month, against its budget. Based on the last three months, so rent on the 5th doesn't look like a crisis.</div>
+      <div><b>Category up</b>A category well above its usual level at the same point in the month.</div>
+      <div><b>Habits</b>The same merchant six or more times this month, with what skipping a quarter of those would save.</div>
+      <div><b>Large one-offs</b>A spend several times the category's typical amount that isn't a regular monthly payment.</div>
+      <div><b>Recurring charges</b>Same merchant, similar amount, about the same day, two months running. Shown as a yearly cost, with new ones flagged.</div>
+      <div><b>Savings rate</b>Income minus projected spend, over income. SIPs, FDs and other savings don't count as spending.</div>
+      <div><b>Safe to spend per day</b>Budget left divided by days left.</div>
+      <div><b>Needs a category</b>Unknown merchants from SMS or imports. Tag one once and every future payment to it is filed automatically.</div>
+    </div>
+    <div style="margin-top:28px"><figure class="shot"><a href="/images/fingenie/tracking.png" target="_blank" rel="noopener"><img src="/images/fingenie/tracking.webp" width="1440" height="900" alt="Fin Genie activity list and budget screen" loading="lazy"></a><figcaption><b>Activity and budgets.</b> Every transaction with who paid, and each budget with a marker for where an even pace would be today.</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">The stack</div>
+  <div>
+    <h2>A phone app without an app store.</h2>
+    <p>Fin Genie is a web app you add to the home screen from Safari. It installs like an app, runs full screen, and updates on every deploy.</p>
+    <div class="scroll"><table class="map">
+      <thead><tr><th>Layer</th><th>Choice</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>App</td><td>React, TypeScript, Tailwind, Recharts; installable PWA</td><td>One codebase for both iPhones, no review queue</td></tr>
+        <tr><td>Data and logins</td><td>Supabase Postgres, Mumbai region</td><td>Row-level security keeps each household's data to its own members</td></tr>
+        <tr><td>Live sync</td><td>Supabase Realtime</td><td>A payment one partner makes shows on the other's phone</td></tr>
+        <tr><td>SMS ingest</td><td>Supabase Edge Function</td><td>The Shortcut authenticates with a personal key only its owner can read</td></tr>
+        <tr><td>Hosting</td><td>Vercel, at fingenie.shubhamnarang.in</td><td>Every push to main deploys</td></tr>
+        <tr><td>Tests</td><td>Vitest</td><td>SMS parser, insight rules and statement import are tested as pure functions</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">What I learned</div>
+  <div>
+    <h2>What the build taught me.</h2>
+    <div class="cards">
+      <div><b>The best input is no input</b>Reading data that already exists beats asking busy people to type it in, however good the form is.</div>
+      <div><b>Monthly averages mislead</b>Spending is lumpy. Comparing against your own pattern at the same day of the month gives warnings you can trust.</div>
+      <div><b>Not every alert is spending</b>A card bill payment looks like a big debit, but counting it would count the same spends twice.</div>
+      <div><b>Office networks block more than you think</b>Where <code>*.supabase.co</code> is blocked, the app switches itself to a route through its own domain and checks for new entries every 30 seconds instead.</div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">What's next</div>
+  <div>
+    <h2>A Rule 1 investing helper for Indian stocks.</h2>
+    <p>The second half of Fin Genie applies Phil Town's Rule 1 method to NSE and BSE stocks: the 4Ms, the Big Five numbers, sticker and margin-of-safety price, Payback Time and the three technical tools.</p>
+    <div class="row" style="margin-top:28px">
+      <a class="btn" href="https://fingenie.shubhamnarang.in" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="lnk" href="/#work">← All work</a>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div class="mono">Contact</div>
+    <h2>Got a problem worth seeing clearly?</h2>
+    <div class="row">
+      <button class="btn" type="button" id="copy" data-email="i.shubham25@gmail.com">i.shubham25@gmail.com</button>
+      <a class="lnk" href="https://www.linkedin.com/in/shubhamnarang25" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="lnk" href="https://github.com/inarang25" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="base"><span>© 2026 Shubham Narang · <span id="clock">Chandigarh</span></span><span><a href="/">Work</a> · <a href="/writing">Writing</a> · <a href="/about">About</a></span></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.getElementById('head');
+  function s(){ h.classList.toggle('scrolled', window.scrollY>8); } s(); window.addEventListener('scroll', s, {passive:true});
+  /* local time in Chandigarh */
+  var k=document.getElementById('clock');
+  function tick(){ try{ k.textContent='Chandigarh, '+new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(new Date()).toLowerCase(); }catch(e){} }
+  tick(); setInterval(tick, 30000);
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* sections fade up as they enter */
+  var rv=document.querySelectorAll('.sec, .part, .feature, .site-foot');
+  if('IntersectionObserver' in window && !calm){
+    rv.forEach(function(el){ el.classList.add('reveal'); });
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ rv.forEach(function(el){ el.classList.add('in'); }); }, 3000);
+  }
+  /* a larger preview follows the cursor over rows that have one */
+  var rows=document.querySelectorAll('a.item.has-th');
+  if(rows.length && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !calm){
+    var pv=document.createElement('div'); pv.className='peek'; pv.setAttribute('aria-hidden','true'); pv.innerHTML='<img alt="">'; document.body.appendChild(pv);
+    var pi=pv.firstChild, x=0, y=0, tx=0, ty=0, on=false, raf=0;
+    function loop(){ x+=(tx-x)*.18; y+=(ty-y)*.18; pv.style.transform='translate('+x+'px,'+y+'px)'; raf=on||Math.abs(tx-x)>.5?requestAnimationFrame(loop):0; }
+    rows.forEach(function(r){
+      r.addEventListener('mouseenter', function(e){ pi.src=r.querySelector('.th').src; tx=x=e.clientX+24; ty=y=e.clientY-90; on=true; pv.classList.add('on'); if(!raf) raf=requestAnimationFrame(loop); });
+      r.addEventListener('mousemove', function(e){ tx=e.clientX+24; ty=e.clientY-90; });
+      r.addEventListener('mouseleave', function(){ on=false; pv.classList.remove('on'); });
+    });
+  }
+  var c=document.getElementById('copy'); if(!c) return;
+  c.addEventListener('click', function(){
+    var e=c.getAttribute('data-email');
+    function done(){ c.textContent='Copied. Talk soon.'; setTimeout(function(){ c.textContent=e; }, 2200); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(e).then(done, function(){ location.href='mailto:'+e; }); } else { location.href='mailto:'+e; }
+  });
+})();
+</script>
+</body>
+</html>
