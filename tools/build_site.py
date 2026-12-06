@@ -179,7 +179,7 @@ INDEX = head('Shubham Narang | Data, AI and products','Shubham Narang, Digital T
         </div>
         <div class="row">
           <a class="btn" href="/work/processpro">Read the case study →</a>
-          <a class="lnk" href="https://p2p-processpro.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a>
+          <a class="lnk" href="https://processpro.shubhamnarang.in/" target="_blank" rel="noopener">Live app ↗</a>
         </div>
         <div class="note">Sample run on a fictional company. All data is synthetic.</div>
       </div>
@@ -280,7 +280,7 @@ PP = head('ProcessPro case study | Shubham Narang','ProcessPro is a process-mini
     <h1 class="rise d1">ProcessPro</h1>
     <p class="lede rise d2">ProcessPro connects to an ERP, rebuilds every purchase order step by step, checks it against the ideal process, and shows where buying breaks the rules and what it costs.</p>
     <div class="row rise d3">
-      <a class="btn" href="https://p2p-processpro.streamlit.app/" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="btn" href="https://processpro.shubhamnarang.in/" target="_blank" rel="noopener">Open the live app ↗</a>
       <a class="lnk" href="#findings">Jump to the findings</a>
     </div>
     <div class="banner"><i></i>Aravelle Formulations is a fictional company. All data is synthetic, generated for this project.</div>
@@ -433,7 +433,7 @@ PP = head('ProcessPro case study | Shubham Narang','ProcessPro is a process-mini
       <div><b>End-to-end ownership</b>From raw database tables to a live product.</div>
     </div>
     <div class="row" style="margin-top:28px">
-      <a class="btn" href="https://p2p-processpro.streamlit.app/" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="btn" href="https://processpro.shubhamnarang.in/" target="_blank" rel="noopener">Open the live app ↗</a>
       <a class="lnk" href="/#work">← All work</a>
     </div>
   </div>
