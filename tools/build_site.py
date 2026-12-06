@@ -1,4 +1,4 @@
-"""Builds index.html, writing.html, work/processpro.html and 404.html from shared header/footer parts."""
+"""Builds index.html, writing.html, about.html, work/processpro.html, work/mrp.html and 404.html from shared header/footer parts."""
 import sys, html
 ROOT=sys.argv[1]
 SITE='https://www.shubhamnarang.in'
@@ -188,6 +188,25 @@ INDEX = head('Shubham Narang | Data, AI and products','Shubham Narang, Digital T
 
     <article class="feature">
       <div class="txt">
+        <div class="mono">Material planning · Pharma manufacturing</div>
+        <h3>MRP Planner</h3>
+        <p>Works out what a pharma plant must make and buy, how much and when: every pack exploded into batches and kilograms, netted against stock it may actually use, and this week's shortages sent into buying as purchase orders.</p>
+        <div class="kpis">
+          <div><b>₹28.1 Cr</b><span>buying planned</span></div>
+          <div><b>₹19.1 L</b><span>stock not counted</span></div>
+          <div><b>17 / 17</b><span>broken rules caught</span></div>
+        </div>
+        <div class="row">
+          <a class="btn" href="/work/mrp">Read the case study →</a>
+          <a class="lnk" href="https://mrp.shubhamnarang.in/" target="_blank" rel="noopener">Live app ↗</a>
+        </div>
+        <div class="note">Sample run on a fictional company. All data is synthetic.</div>
+      </div>
+      <a class="media cover" href="/work/mrp" aria-label="MRP Planner case study"><img src="/images/covers/mrp.webp" width="1600" height="1000" alt="MRP Planner capacity heatmap of eleven work centres over 52 weeks, shown on a laptop" loading="lazy"></a>
+    </article>
+
+    <article class="feature">
+      <div class="txt">
         <div class="mono">Consumer app · Parenting &amp; fitness</div>
         <h3>nurchur.in</h3>
         <p>An app for new parents. Baby logs for feeding, growth, medicine and diapers, plus guided fitness for the parent: short daily workouts, breathing exercises and week-by-week plans such as Strong Back, for back pain from lifting and feeding.</p>
@@ -267,8 +286,10 @@ WRITING = head('Writing | Shubham Narang','Notes and essays by Shubham Narang on
 </main>
 ''' + FOOT
 
-def shot(name, title, cap, alt):
-    return f'<figure class="shot"><a href="/images/processpro/{name}.png" target="_blank" rel="noopener"><img src="/images/processpro/{name}.webp" width="1440" height="900" alt="{alt}" loading="lazy"></a><figcaption><b>{title}.</b> {cap}</figcaption></figure>'
+def shot(name, title, cap, alt, folder='processpro'):
+    return f'<figure class="shot"><a href="/images/{folder}/{name}.png" target="_blank" rel="noopener"><img src="/images/{folder}/{name}.webp" width="1440" height="900" alt="{alt}" loading="lazy"></a><figcaption><b>{title}.</b> {cap}</figcaption></figure>'
+
+def mshot(name, title, cap, alt): return shot(name, title, cap, alt, 'mrp')
 
 PP = head('ProcessPro case study | Shubham Narang','ProcessPro is a process-mining tool for procurement: it rebuilds every purchase order from the ERP, checks it against the ideal process, and shows where buying breaks the rules and what it costs.','/work/processpro') + header('work') + f'''
 <main>
@@ -443,6 +464,182 @@ PP = head('ProcessPro case study | Shubham Narang','ProcessPro is a process-mini
 </main>
 ''' + FOOT
 
+MRP_APP = 'https://mrp.shubhamnarang.in/'
+MRP = head('MRP Planner case study | Shubham Narang','MRP Planner works out what a pharma plant must make and buy, how much and when, nets against stock it may actually use, and sends the shortages into buying.','/work/mrp') + header('work') + f'''
+<main>
+
+<section class="case-head">
+  <div class="wrap">
+    <a class="back" href="/#work">← All work</a>
+    <div class="mono rise" style="margin-top:20px">Case study · Product · Material planning, pharma manufacturing</div>
+    <h1 class="rise d1">MRP Planner</h1>
+    <p class="lede rise d2">MRP Planner works out what a pharma plant must make and buy, how much and when. It explodes every pack into batches and kilograms, counts only the stock the plant may actually use, and sends this week's shortages into buying as purchase orders.</p>
+    <div class="row rise d3">
+      <a class="btn" href="{MRP_APP}" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="lnk" href="#findings">Jump to the findings</a>
+    </div>
+    <div class="banner"><i></i>Aravelle Formulations is a fictional company. All data is synthetic, generated for this project.</div>
+  </div>
+</section>
+
+<div class="wrap">
+  {mshot('overview','Overview','One plan run: what is still to buy, what to make, the actions for Monday and what went to buying this week.','MRP Planner overview: ₹26.05 crore still to buy, 630 production orders, 92 actions, ₹2.02 crore sent to buying')}
+  <div class="figs" style="margin-top:40px" aria-label="Headline numbers">
+    <div><b>₹28.1 Cr</b><span>of buying planned · 515 purchase proposals over 52 weeks</span></div>
+    <div><b>630</b><span>production orders for packing and bulk</span></div>
+    <div><b>₹19.1 L</b><span>of stock on the shelf the plan refused to count</span></div>
+    <div><b>₹2.02 Cr</b><span>sent to buying this week as 18 purchase orders</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section class="part">
+  <div class="mono">The problem</div>
+  <div>
+    <h2>ProcessPro showed how a company buys. Planning answers the question that comes first: what to buy.</h2>
+    <p>A plant forecasts how many packs the market will take. Everything inside the pack, from the tablets to the API, cartons and foil, has to be calculated from that number, week by week, against stock and orders already placed. That calculation is material requirements planning (MRP).</p>
+    <p>The arithmetic is simple. Pharma is what breaks it: stock that is on the shelf but not yet released by Quality, materials that expire, batch sizes fixed when the process was validated, penicillin that may not share a room with anything else, government tenders that may or may not come, and new artwork that makes old cartons scrap.</p>
+    <p class="quote">The maths is the easy part. The hard part is knowing which stock is real.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">The company</div>
+  <div>
+    <h2>The same fictional plant as ProcessPro, now planned a year ahead.</h2>
+    <p>Aravelle Formulations makes tablets and capsules near Ahmedabad: 9 finished packs (one only for government tenders), 6 bulk products and 52 purchased materials, on 11 work centres, four of them a separate penicillin block. It runs on the same Odoo ERP whose buying ProcessPro mines.</p>
+    <ol class="steps">
+      <li><b>Demand</b>A 52-week forecast by therapy, consumed by distributor orders; export contracts; tenders only when won.</li>
+      <li><b>Stock that counts</b>Released stock now, quarantine from its release date, never stock on hold, rejected or past its shelf life.</li>
+      <li><b>Bill of materials</b>Pack into bulk, bulk into API and excipients, with batch yield, losses and API potency.</li>
+      <li><b>Lot size and timing</b>Whole validated batches; vendor minimums capped by shelf life; lead time = vendor + import + QC release.</li>
+      <li><b>Can the plant do it</b>Hours per work centre and week, changeovers, a separate penicillin block.</li>
+      <li><b>Monday morning</b>Every exception becomes an action with an owner: expedite, postpone, cancel, approve, retest.</li>
+      <li><b>Into buying</b>Requisitions by the planner, purchase orders by the buyer, approval at ₹10 lakh: the process ProcessPro mines.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">The approach</div>
+  <div>
+    <h2>Plan first, then execute in the ERP, then check against the plan.</h2>
+    <p>Odoo Community has no MRP run, so I wrote the planning engine myself and kept the ERP as the system of record: it reads Odoo, and writes back only through the same business actions a person would use.</p>
+    <ol class="steps">
+      <li><b>Set up the plant</b>Products, two-level bills of materials, operations and work centres, a go-live stock take, and a week in the warehouse: receipts into quarantine, a rejected batch, holds and retest dates.<small>Odoo 17 · PostgreSQL · Docker</small></li>
+      <li><b>Plan the demand</b>Seasonal forecasts by therapy, distributor orders, export contracts and a tender register, all from seeded settings.<small>Python</small></li>
+      <li><b>Run MRP</b>Netting batch by batch, lot sizing, backward scheduling, exception messages, rough-cut capacity and a tender what-if.<small>Python · pandas · SQL</small></li>
+      <li><b>Release</b>This week's proposals become requisitions raised by the planner and purchase orders created by the buyers, marked with the run.<small>Odoo XML-RPC</small></li>
+      <li><b>Show</b>A seven-page app: overview, Monday list, demand, one material day by day, capacity, into buying, decisions.<small>Streamlit · Altair</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">The product</div>
+  <div>
+    <h2>What the planner looks like.</h2>
+    <div class="grid2">
+      {mshot('monday','Monday list','Every exception as an action with an owner, urgent first.','Monday-morning list: 92 actions this week, by owner')}
+      {mshot('material','One material','Stock, needs and orders day by day; stock on hold is shown but never counted.','Amoxicillin API: 1,775 kg released, 575 kg not counted, shortage until new stock arrives')}
+      {mshot('capacity','Capacity','Load per work centre and week. The blister lines overflow in the monsoon; the penicillin block sits mostly idle.','Capacity heatmap of eleven work centres over 52 weeks')}
+      {mshot('demand','Demand','Fever and infection medicines follow the monsoon; chronic medicines stay flat. Orders consume the forecast.','Weekly forecast of three products over 52 weeks')}
+    </div>
+    <div style="margin-top:20px">{mshot('buying','Into buying','This week: 36 requisitions became 18 purchase orders; orders of ₹10 lakh or more wait for the Purchase Head.',"Purchase orders created from this week's MRP proposals")}</div>
+  </div>
+</section>
+
+<section class="part" id="findings">
+  <div class="mono">The findings</div>
+  <div>
+    <h2>What a year's plan showed.</h2>
+    <p>Run of 29 November 2026. All amounts are before GST. Planning settings such as yields, QC days and shift patterns are realistic estimates, stated openly in the project.</p>
+    <div class="loss">
+      <div><b class="big">₹19.1 L</b><span class="h">Stock not counted</span><dl>
+        <div><dt>Batches on hold or rejected</dt><dd>3</dd></div>
+        <div><dt>Amoxicillin API on hold</dt><dd>575 kg</dd></div>
+        <div><dt>Shortage it created</dt><dd>from 30 Nov</dd></div></dl></div>
+      <div><b class="big">92</b><span class="h">Actions for Monday</span><dl>
+        <div><dt>For buyers</dt><dd>74</dd></div>
+        <div><dt>Buyer and planner together</dt><dd>13</dd></div>
+        <div><dt>Approvals for the Purchase Head</dt><dd>5</dd></div></dl></div>
+      <div><b class="big">₹65.8 L</b><span class="h">Open tender, if won</span><dl>
+        <div><dt>Packs over three deliveries</dt><dd>2 lakh</dd></div>
+        <div><dt>To order before the result</dt><dd>₹14.1 L</dd></div>
+        <div><dt>Of which tender-only</dt><dd>₹3.9 L</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">What I learned</div>
+  <div>
+    <h2>What the build taught me.</h2>
+    <div class="cards">
+      <div><b>Usable, not on hand</b>Quarantine is supply with a date, not stock. QC cannot be rushed, only prioritised, so MRP has to plan around it.</div>
+      <div><b>Batch sizes must match</b>One Amoxicillin bulk batch gives 492,500 good capsules; a 5,000-pack packing batch needs 502,500. Packing 4,900 packs lets one bulk batch fill one packing batch.</div>
+      <div><b>Expiry is decided at ordering time</b>When a vendor's minimum is more than the plant can use before expiry, the tool orders it and shows the scrap, so the planner decides on the numbers.</div>
+      <div><b>Segregation has a price</b>The penicillin block runs at 10–20% of its hours. That idle capacity is the real cost of GMP segregation, and why companies run campaigns or outsource.</div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">How I know it's right</div>
+  <div>
+    <h2>Tests that are themselves tested.</h2>
+    <p>The engine is checked against hand-worked examples, Odoo is checked against the plan, and a rerun on the same day must propose nothing twice. Then I broke each planning rule in the code on purpose to prove a test catches it.</p>
+    <div class="figs" style="grid-template-columns:repeat(2,1fr)">
+      <div><b>17 / 17</b><span>planning rules, broken one at a time on purpose, caught by a failing test.</span></div>
+      <div><b>6 / 6</b><span>end-to-end checks: the plan regenerates identically, loading is idempotent, a new run equals the last, all 49 tests pass.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">For SAP readers</div>
+  <div>
+    <h2>Every object, mapped to SAP.</h2>
+    <div class="scroll"><table class="map">
+      <thead><tr><th>Step</th><th>Here</th><th>In SAP</th></tr></thead>
+      <tbody>
+        <tr><td>Forecast</td><td>Weekly forecast by product</td><td>Planned independent requirements · MD61</td></tr>
+        <tr><td>Orders consume forecast</td><td>Plan the larger of forecast and orders</td><td>Planning strategy 40</td></tr>
+        <tr><td>Recipe</td><td>Bill of materials and operations in Odoo</td><td>BOM CS01 · master recipe C201</td></tr>
+        <tr><td>MRP run</td><td>Planning engine reading Odoo</td><td>MD01 · stock/requirements list MD04</td></tr>
+        <tr><td>Stock status</td><td>Quarantine / Stock / On hold / Rejected</td><td>Quality inspection / unrestricted / blocked</td></tr>
+        <tr><td>Exceptions</td><td>Monday list</td><td>Exception messages · MD06</td></tr>
+        <tr><td>Capacity</td><td>Load per work centre and week</td><td>CM01 · CM25</td></tr>
+        <tr><td>Into buying</td><td>Requisition → purchase order</td><td>EBAN · ME59N · EKKO / EKPO</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="mono">What it shows</div>
+  <div>
+    <h2>What this project demonstrates.</h2>
+    <div class="cards">
+      <div><b>Supply-chain planning</b>Demand, bills of materials, netting, lot sizing, lead times, exceptions and capacity.</div>
+      <div><b>Pharma operations</b>Quality status, shelf life, validated batches, penicillin segregation, tenders and artwork changes.</div>
+      <div><b>ERP implementation</b>Manufacturing set up in Odoo, every write through business actions as the real user, mapped to SAP.</div>
+      <div><b>Engineering discipline</b>Tests against hand-worked examples, and mutation checks that prove the tests work.</div>
+      <div><b>End-to-end ownership</b>From planning rules to purchase orders in the ERP and a live app.</div>
+    </div>
+    <div class="row" style="margin-top:28px">
+      <a class="btn" href="{MRP_APP}" target="_blank" rel="noopener">Open the live app ↗</a>
+      <a class="lnk" href="/work/processpro">ProcessPro, the buying side →</a>
+      <a class="lnk" href="/#work">← All work</a>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+''' + FOOT
+
 NF = head('Page not found | Shubham Narang','This page does not exist.','/404',noindex=True) + header('') + '''
 <main>
 <section class="page-head" style="padding-bottom:0">
@@ -528,6 +725,6 @@ ABOUT = head('About | Shubham Narang','About Shubham Narang: background, career,
 </main>
 """ + FOOT
 
-for path,content in [('about.html',ABOUT),('index.html',INDEX),('writing.html',WRITING),('work/processpro.html',PP),('404.html',NF)]:
+for path,content in [('about.html',ABOUT),('index.html',INDEX),('writing.html',WRITING),('work/processpro.html',PP),('work/mrp.html',MRP),('404.html',NF)]:
     open(f'{ROOT}/{path}','w',encoding='utf-8').write(content)
     print(path,len(content))
