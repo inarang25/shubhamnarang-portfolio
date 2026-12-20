@@ -2,6 +2,15 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/builder", "destination": "/about", "permanent": true }
+    {
+      "source": "/builder",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/work/mrp",
+      "destination": "/work/planpro",
+      "permanent": true
+    }
   ]
 }
