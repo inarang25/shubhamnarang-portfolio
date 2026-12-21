@@ -222,7 +222,7 @@ INDEX = head('Shubham Narang | Data, AI and products','Shubham Narang, Digital T
         <div class="mono">Personal finance · Phone app</div>
         <h3>Fin Genie</h3>
         <p>Shared household spending for two people on two phones. Bank SMS alerts are captured automatically through an iPhone Shortcut, so nobody types expenses in, and the home screen says what to act on: a budget about to overshoot, a new subscription, a habit worth cutting.</p>
-        <p>A Rule 1 investing helper for Indian stocks comes next.</p>
+        <p>An Invest tab applies Phil Town's Rule 1 method to Indian stocks: it checks a watchlist every weekday after market close and sends what changed to Telegram.</p>
         <div class="tags">React · TypeScript · Supabase · Vercel · iOS Shortcuts</div>
         <div class="row">
           <a class="btn" href="/work/fingenie">Read the case study →</a>
@@ -657,7 +657,7 @@ MRP = head('PlanPro case study | Shubham Narang','PlanPro works out what a pharm
 ''' + FOOT
 
 FG_APP='https://fingenie.shubhamnarang.in'
-FG = head('Fin Genie case study | Shubham Narang','Fin Genie is a phone app for shared household spending: it reads bank SMS alerts through an iPhone Shortcut, files each payment, and says what to act on this month.','/work/fingenie') + header('work') + f'''
+FG = head('Fin Genie case study | Shubham Narang','Fin Genie is a phone app for shared household spending: it reads bank SMS alerts through an iPhone Shortcut, files each payment, says what to act on this month, and keeps a Rule 1 watchlist of Indian stocks.','/work/fingenie') + header('work') + f'''
 <main>
 
 <section class="case-head">
@@ -665,10 +665,11 @@ FG = head('Fin Genie case study | Shubham Narang','Fin Genie is a phone app for 
     <a class="back" href="/#work">← All work</a>
     <div class="mono rise" style="margin-top:20px">Case study · Product · Personal finance, India</div>
     <h1 class="rise d1">Fin Genie</h1>
-    <p class="lede rise d2">Fin Genie is a phone app for a household's shared spending. It reads bank SMS alerts on its own, files each payment under a category, and tells two partners what to act on this month.</p>
+    <p class="lede rise d2">Fin Genie is a phone app for a household's shared spending. It reads bank SMS alerts on its own, files each payment under a category, and tells two partners what to act on this month. Its Invest tab runs a Rule 1 watchlist of Indian stocks.</p>
     <div class="row rise d3">
       <a class="btn" href="{FG_APP}" target="_blank" rel="noopener">Open the live app ↗</a>
       <a class="lnk" href="#capture">How SMS capture works</a>
+      <a class="lnk" href="#invest">How the investing works</a>
     </div>
     <div class="banner"><i></i>Screens show demo mode: a sample household with generated data, stored only in the browser.</div>
   </div>
@@ -745,8 +746,10 @@ FG = head('Fin Genie case study | Shubham Narang','Fin Genie is a phone app for 
         <tr><td>Data and logins</td><td>Supabase Postgres, Mumbai region</td><td>Row-level security keeps each household's data to its own members</td></tr>
         <tr><td>Live sync</td><td>Supabase Realtime</td><td>A payment one partner makes shows on the other's phone</td></tr>
         <tr><td>SMS ingest</td><td>Supabase Edge Function</td><td>The Shortcut authenticates with a personal key only its owner can read</td></tr>
+        <tr><td>Daily stock check</td><td>pg_cron, Edge Functions, pg_net</td><td>Works in batches of 50 stocks so each call stays inside the function's CPU limit, then sends one digest</td></tr>
+        <tr><td>Alerts</td><td>Telegram bot</td><td>Each person links their own bot; its token stays on the server</td></tr>
         <tr><td>Hosting</td><td>Vercel, at fingenie.shubhamnarang.in</td><td>Every push to main deploys</td></tr>
-        <tr><td>Tests</td><td>Vitest</td><td>SMS parser, insight rules and statement import are tested as pure functions</td></tr>
+        <tr><td>Tests</td><td>Vitest</td><td>SMS parser, insight rules, statement import and the Rule 1 maths are tested as pure functions</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -765,11 +768,21 @@ FG = head('Fin Genie case study | Shubham Narang','Fin Genie is a phone app for 
   </div>
 </section>
 
-<section class="part">
-  <div class="mono">What's next</div>
+<section class="part" id="invest">
+  <div class="mono">Investing</div>
   <div>
-    <h2>A Rule 1 investing helper for Indian stocks.</h2>
-    <p>The second half of Fin Genie applies Phil Town's Rule 1 method to NSE and BSE stocks: the 4Ms, the Big Five numbers, sticker and margin-of-safety price, Payback Time and the three technical tools.</p>
+    <h2>Rule 1 investing for Indian stocks, built in.</h2>
+    <p>The Invest tab applies Phil Town's Rule 1 method to NSE and BSE stocks. Company figures come from a Screener.in Excel export that the app reads in the browser; prices update every trading day. The numbers cover the Moat and the price; Meaning and Management stay judgment calls, with prompts in each stock's notes.</p>
+    <div class="cards">
+      <div><b>The Big Five</b>Return on capital, equity, earnings, sales and cash, each growing 10% a year or more over 10, 5, 3 and 1 years. Banks, lenders and insurers are judged on return on equity instead.</div>
+      <div><b>Sticker and safety price</b>A fair value from growth and a future PE at a 15% yearly return, a buy price at half of it, and Payback Time at today's price.</div>
+      <div><b>The three tools</b>A 10-day moving average, MACD and Stochastic on daily prices, to time the entry once the price is right.</div>
+      <div><b>One status per stock</b>Buy, Buy zone, Hold, Sell, Not Rule 1 or No data, worked out by the same rules in the app and on the server.</div>
+      <div><b>A wider hunting ground</b>The Nifty 50 in one tap. For the Next 50 and Midcap 150, a Screener screen runs first and only the companies that pass get uploaded.</div>
+      <div><b>A check after market close</b>Every weekday a scheduled job rechecks the whole list and sends the status changes to Telegram.</div>
+      <div><b>A model portfolio scorecard</b>The Buy names as an equal-weight model, tracked against the Nifty 50 from the first update, with a weekly summary on Fridays.</div>
+      <div><b>Stale files flagged</b>Rule 1 uses yearly figures, so a company's file is flagged once its next annual results are due.</div>
+    </div>
     <div class="row" style="margin-top:28px">
       <a class="btn" href="{FG_APP}" target="_blank" rel="noopener">Open the live app ↗</a>
       <a class="lnk" href="/#work">← All work</a>
