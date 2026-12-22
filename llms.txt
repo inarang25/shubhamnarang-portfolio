@@ -1,0 +1,58 @@
+# Shubham Narang
+
+> Digital Transformation Manager at Mahindra Group, based in Chandigarh, India. Leads enterprise data and AI work, and builds products end to end: process mining, material planning, consumer and finance apps.
+
+Background: mechatronics engineer (UPES), defence programme delivery at Larsen & Toubro, MBA in Operations and Data Science (NMIMS), four years of process mining and analytics at IBM for Fortune 500 clients, now enterprise data and AI at Mahindra Group. Every page below has a Markdown copy. The sample company in ProcessPro and PlanPro (Aravelle Formulations) is fictional and its data synthetic.
+
+## Products
+
+- [ProcessPro](https://www.shubhamnarang.in/work/processpro.md): Connects to an ERP, rebuilds every purchase order step by step, checks it against the ideal process, and shows where buying breaks the rules and what it costs. Live app: https://processpro.shubhamnarang.in/
+- [PlanPro](https://www.shubhamnarang.in/work/planpro.md): Works out what a pharma plant must make and buy, how much and when: every pack exploded into batches and kilograms, netted against stock it may actually use, and this week's shortages sent into buying as purchase orders. Live app: https://mrp.shubhamnarang.in/
+- [nurchur.in](https://nurchur.in): An app for new parents. Baby logs for feeding, growth, medicine and diapers, plus guided fitness for the parent: short daily workouts, breathing exercises and week-by-week plans such as Strong Back, for back pain from lifting and feeding. Live app: https://nurchur.in
+- [Fin Genie](https://www.shubhamnarang.in/work/fingenie.md): Shared household spending for two people on two phones. Bank SMS alerts are captured automatically through an iPhone Shortcut, so nobody types expenses in, and the home screen says what to act on: a budget about to overshoot, a new subscription, a habit worth cutting. Live app: https://fingenie.shubhamnarang.in
+
+## Enterprise transformation
+
+- Project Vihan: Bringing ten business functions onto one data platform, with the C-suite dashboards read by the CEO every month and the CIO every week.
+- demand.ai: An ML engine that forecasts demand from market data, sentiment, rainfall and reservoir levels.
+- Process & analytics transformation: Celonis process mining and Power BI for Fortune 500 clients in manufacturing, retail fuel and aerospace.
+- Defence programme delivery: Delivery of a defence programme with DRDO, and digitised procurement and supplier evaluation that cut operating cost by 10%.
+
+## Analytics studies
+
+- [Electronics demand forecast](https://app.powerbi.com/view?r=eyJrIjoiZjM3NjVlYjAtMjFkMi00MGFjLWExYjQtOTdkODg2MzY5OTEzIiwidCI6IjJlODViZWY5LWQ0OTktNGY1YS1hN2MxLWZkMGY0ZWNmYWVhNyJ9): Finance, sales and supply-chain data in one model; a 26.8% forecast deviation surfaced.
+- [Hospitality revenue & occupancy](https://app.powerbi.com/view?r=eyJrIjoiYzY0NmY0Y2ItMTlhYS00NjhlLTg0MzgtMTNkNmVhNGU5OTczIiwidCI6IjJlODViZWY5LWQ0OTktNGY1YS1hN2MxLWZkMGY0ZWNmYWVhNyJ9): Revenue, occupancy and realisation by platform, category and season.
+- [SaaS subscription lifecycle](https://app.powerbi.com/view?r=eyJrIjoiM2IxNjNkOTUtNTAyYS00Yjg0LTg1Y2UtNTVhM2Y3NWUxNGE3IiwidCI6IjJlODViZWY5LWQ0OTktNGY1YS1hN2MxLWZkMGY0ZWNmYWVhNyJ9): 892 users: active rate and resubscription, to inform retention.
+- [British Airways reviews](https://public.tableau.com/views/BritishAirwaysReviewAnalysis_17263136404000/BritishAirwaysReview): 20,000+ customer reviews by aircraft type and geography.
+
+## Data science and experiments
+
+- [Health insurance premium predictor](https://inarang25-ml-project-premium-prediction.streamlit.app/): A supervised model with a small app in front of it.
+- [Credit card target market](https://github.com/inarang25/my-collab-notebooks/blob/main/EDA_%26_Target_Market_Identification.ipynb): Customer, credit and transaction analysis that found an untapped 18–25 segment.
+- [Credit card A/B test](https://github.com/inarang25/my-collab-notebooks/blob/main/AB_Testing.ipynb): A test at 0.05 significance to validate the launch decision.
+- [eCommerce process mining](https://www.linkedin.com/posts/shubhamnarang25_bigquery-sql-celonis-activity-7245681577702146048-G3sR): Process mining on an eCommerce dataset to find operational bottlenecks.
+
+## Pages
+
+- [Home](https://www.shubhamnarang.in/index.md): intro and all work by category
+- [About](https://www.shubhamnarang.in/about.md): career, education, skills and certifications
+- [Writing](https://www.shubhamnarang.in/writing.md): notes and essays (first ones in preparation)
+- [ProcessPro case study](https://www.shubhamnarang.in/work/processpro.md)
+- [PlanPro case study](https://www.shubhamnarang.in/work/planpro.md)
+- [Fin Genie case study](https://www.shubhamnarang.in/work/fingenie.md)
+
+## Machine-readable
+
+- [CV as JSON Resume](https://www.shubhamnarang.in/cv.json)
+- [CV as PDF](https://www.shubhamnarang.in/cv/Shubham_Narang_CV.pdf)
+- [Sitemap](https://www.shubhamnarang.in/sitemap.xml)
+
+## Contact
+
+- Email: i.shubham25@gmail.com
+- LinkedIn: https://www.linkedin.com/in/shubhamnarang25
+- GitHub: https://github.com/inarang25
+
+## Optional
+
+- [Full text of every page](https://www.shubhamnarang.in/llms-full.txt)

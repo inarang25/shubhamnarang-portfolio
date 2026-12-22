@@ -1,5 +1,5 @@
 """Builds index.html, writing.html, about.html, work/processpro.html, work/planpro.html, work/fingenie.html and 404.html from shared header/footer parts."""
-import sys, html
+import sys, html, os
 ROOT=sys.argv[1]
 SITE='https://www.shubhamnarang.in'
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">'
@@ -57,7 +57,7 @@ FOOT='''<footer class="site-foot" id="contact">
       <a class="lnk" href="https://www.linkedin.com/in/shubhamnarang25" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="lnk" href="https://github.com/inarang25" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
-    <div class="base"><span>© 2026 Shubham Narang · <span id="clock">Chandigarh</span></span><span><a href="/">Work</a> · <a href="/writing">Writing</a> · <a href="/about">About</a></span></div>
+    <div class="base"><span>© 2026 Shubham Narang · <span id="clock">Chandigarh</span></span><span><a href="/">Work</a> · <a href="/writing">Writing</a> · <a href="/about">About</a> · <a href="/llms.txt" title="A plain-text guide to this site for AI assistants">llms.txt</a></span></div>
   </div>
 </footer>
 <script>
@@ -882,3 +882,7 @@ ABOUT = head('About | Shubham Narang','About Shubham Narang: background, career,
 for path,content in [('about.html',ABOUT),('index.html',INDEX),('writing.html',WRITING),('work/processpro.html',PP),('work/planpro.html',MRP),('work/fingenie.html',FG),('404.html',NF)]:
     open(f'{ROOT}/{path}','w',encoding='utf-8').write(content)
     print(path,len(content))
+
+# agent-readable layer: Markdown copies, llms.txt, JSON-LD, robots.txt, sitemap.xml, cv.json
+import runpy
+runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_agent.py'), run_name='__main__')
