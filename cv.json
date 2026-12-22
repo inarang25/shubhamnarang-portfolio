@@ -1,0 +1,169 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Shubham Narang",
+    "label": "Digital & AI Transformation Manager",
+    "email": "i.shubham25@gmail.com",
+    "url": "https://www.shubhamnarang.in/",
+    "image": "https://www.shubhamnarang.in/images/portrait.png",
+    "summary": "Six years of experience driving digital and AI transformation across consulting and corporate environments. Currently leading a 250+ KPI intelligence suite and piloting an ML-based demand forecasting engine at Mahindra Group, working directly with the CEO and CIO. Previously delivered measurable transformation outcomes for Global Fortune 500 clients at IBM across manufacturing, retail fuel and aerospace. Builds and ships products independently.",
+    "location": {
+      "city": "Chandigarh",
+      "countryCode": "IN"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "shubhamnarang25",
+        "url": "https://www.linkedin.com/in/shubhamnarang25"
+      },
+      {
+        "network": "GitHub",
+        "username": "inarang25",
+        "url": "https://github.com/inarang25"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Mahindra Group",
+      "position": "Manager, Digital & AI Transformation",
+      "location": "Chandigarh",
+      "startDate": "2026-02",
+      "highlights": [
+        "Leading Project Vihan: consolidating data from 10 business functions onto one data platform as the single source of truth for executive reporting; standardising 250+ KPIs, reviewed monthly with the CEO and weekly with the CIO",
+        "Designing C-suite intelligence dashboards end to end: information architecture, visual hierarchy and how strategic insights are presented for executive decisions",
+        "Piloting demand.ai, an ML-based demand forecasting engine using market data, sentiment and environmental signals such as rainfall and reservoir levels",
+        "Engineering automated Power Query pipelines that replace manual ingestion across forecasting and reporting"
+      ]
+    },
+    {
+      "name": "IBM",
+      "position": "Business Analytics Analyst",
+      "location": "Noida",
+      "startDate": "2022-06",
+      "endDate": "2026-01",
+      "highlights": [
+        "Led digital transformation engagements for Global Fortune 500 clients in manufacturing, retail fuel and aerospace procurement, using Celonis process mining and Power BI",
+        "Delivered 15% efficiency gains, 10-15% faster operational cycle times and 8% cost savings across client programmes",
+        "Translated C-suite priorities into data products that shaped business-unit decisions"
+      ]
+    },
+    {
+      "name": "Larsen & Toubro (Defence)",
+      "position": "Sr. Engineer, Data & Delivery",
+      "location": "Coimbatore",
+      "startDate": "2017-08",
+      "endDate": "2019-08",
+      "highlights": [
+        "Orchestrated delivery of a Rs 50 crore defence programme, synchronising milestones between manufacturing units and DRDO",
+        "Digitised procurement and supplier evaluation, reducing operational costs by 10%"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "NMIMS, Mumbai",
+      "studyType": "MBA",
+      "area": "Operations & Data Science",
+      "startDate": "2020",
+      "endDate": "2022"
+    },
+    {
+      "institution": "UPES, Dehradun",
+      "studyType": "B.Tech.",
+      "area": "Mechatronics",
+      "startDate": "2013",
+      "endDate": "2017"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Google Cloud Digital Leader",
+      "issuer": "Google Cloud"
+    },
+    {
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services"
+    },
+    {
+      "name": "Microsoft Certified: Power BI Data Analyst",
+      "issuer": "Microsoft"
+    },
+    {
+      "name": "Google Data Analytics Professional Certificate",
+      "issuer": "Google"
+    },
+    {
+      "name": "Lean Six Sigma Green Belt",
+      "issuer": "KPMG"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Transformation & Strategy",
+      "keywords": [
+        "Digital transformation",
+        "AI strategy",
+        "Business process redesign",
+        "KPI governance",
+        "Executive dashboard design",
+        "Change management"
+      ]
+    },
+    {
+      "name": "Analytics & Delivery",
+      "keywords": [
+        "Process mining (Celonis, PM4Py)",
+        "Power BI",
+        "Power Query",
+        "SQL",
+        "Python (pandas)",
+        "Streamlit",
+        "Agile/Scrum",
+        "Lean Six Sigma"
+      ]
+    },
+    {
+      "name": "Platforms & Cloud",
+      "keywords": [
+        "AWS",
+        "Google Cloud",
+        "Microsoft Power Platform",
+        "Odoo ERP",
+        "PostgreSQL",
+        "Docker"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "ProcessPro",
+      "description": "Connects to an ERP, rebuilds every purchase order step by step, checks it against the ideal process, and shows where buying breaks the rules and what it costs.",
+      "url": "https://processpro.shubhamnarang.in/",
+      "caseStudy": "https://www.shubhamnarang.in/work/processpro"
+    },
+    {
+      "name": "PlanPro",
+      "description": "Works out what a pharma plant must make and buy, how much and when: every pack exploded into batches and kilograms, netted against stock it may actually use, and this week's shortages sent into buying as purchase orders.",
+      "url": "https://mrp.shubhamnarang.in/",
+      "caseStudy": "https://www.shubhamnarang.in/work/planpro"
+    },
+    {
+      "name": "nurchur.in",
+      "description": "An app for new parents. Baby logs for feeding, growth, medicine and diapers, plus guided fitness for the parent: short daily workouts, breathing exercises and week-by-week plans such as Strong Back, for back pain from lifting and feeding.",
+      "url": "https://nurchur.in"
+    },
+    {
+      "name": "Fin Genie",
+      "description": "Shared household spending for two people on two phones. Bank SMS alerts are captured automatically through an iPhone Shortcut, so nobody types expenses in, and the home screen says what to act on: a budget about to overshoot, a new subscription, a habit worth cutting.",
+      "url": "https://fingenie.shubhamnarang.in",
+      "caseStudy": "https://www.shubhamnarang.in/work/fingenie"
+    }
+  ],
+  "meta": {
+    "canonical": "https://www.shubhamnarang.in/cv.json",
+    "lastModified": "2026-12-22",
+    "note": "Public copy of the CV. Phone number withheld; contact by email or LinkedIn."
+  }
+}

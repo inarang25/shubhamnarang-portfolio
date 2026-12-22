@@ -43,6 +43,17 @@ One site, one menu on every page: **Work · Writing · About**.
 - **Motion:** sections fade up on scroll; cross-page fades (View Transitions); hovering an analytics row shows a larger preview that follows the cursor (mouse only). All off under reduced-motion settings.
 - **Footer:** live local time in Chandigarh.
 
+### Agent-readable layer (December 2026)
+
+Built by `tools/build_agent.py`, which `tools/build_site.py` runs at the end, so one command rebuilds everything:
+- **`/llms.txt`** (curated guide for AI assistants) and **`/llms-full.txt`** (every page's Markdown in one file).
+- **Markdown copy of every page** next to it (`/index.md`, `/about.md`, `/writing.md`, `/work/<slug>.md`), linked from each page's `<head>`.
+- **JSON-LD** in every page: a Person record (role, employer, education, credentials, LinkedIn, GitHub), the website, and the page itself; the home page lists every product as a SoftwareApplication, and each case study is a TechArticle about its product.
+- **`/robots.txt`** welcomes all crawlers and names the main AI ones; **`/sitemap.xml`** lists every page with its last change date.
+- **`/cv.json`** in JSON Resume format: same facts as the master CV, without the phone number or internal vendor names.
+- Products, links and lists are read from the built home page, so new projects appear in llms.txt, JSON-LD and cv.json automatically. Update the work history in `build_agent.py` when the master CV's experience changes.
+- Next step when wanted: an "ask about Shubham" agent (site chat or MCP server) answering only from these files.
+
 ## The bigger picture: a personal twin
 
 Sections the site can grow into, each a page of its own:
