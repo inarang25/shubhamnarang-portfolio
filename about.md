@@ -2,7 +2,7 @@
 
 > About Shubham Narang: background, career, education, skills and certifications.
 
-Source: https://www.shubhamnarang.in/about · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/about · Markdown copy for AI assistants · Updated 2026-12-23
 
 About
 

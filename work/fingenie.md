@@ -2,7 +2,7 @@
 
 > Fin Genie is a phone app for shared household spending: it reads bank SMS alerts through an iPhone Shortcut, files each payment, says what to act on this month, and keeps a Rule 1 watchlist of Indian stocks.
 
-Source: https://www.shubhamnarang.in/work/fingenie · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/work/fingenie · Markdown copy for AI assistants · Updated 2026-12-23
 
 [← All work](https://www.shubhamnarang.in/#work)
 

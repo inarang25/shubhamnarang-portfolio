@@ -2,7 +2,7 @@
 
 > Shubham Narang, Digital Transformation Manager. Enterprise data and AI strategy, process mining, and products built end to end.
 
-Source: https://www.shubhamnarang.in/ · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/ · Markdown copy for AI assistants · Updated 2026-12-23
 
 ![Portrait of Shubham Narang](https://www.shubhamnarang.in/images/portrait-exec.webp)
 
