@@ -2,7 +2,7 @@
 
 > Shubham Narang, Digital Transformation Manager. Enterprise data and AI strategy, process mining, and products built end to end.
 
-Source: https://www.shubhamnarang.in/ · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/ · Markdown copy for AI assistants · Updated 2026-12-23
 
 ![Portrait of Shubham Narang](https://www.shubhamnarang.in/images/portrait-exec.webp)
 
@@ -138,7 +138,7 @@ On making data useful at the top of an organisation, and on building products al
 
 > About Shubham Narang: background, career, education, skills and certifications.
 
-Source: https://www.shubhamnarang.in/about · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/about · Markdown copy for AI assistants · Updated 2026-12-23
 
 About
 
@@ -191,7 +191,7 @@ Certifications
 
 > Notes and essays by Shubham Narang on data, AI, process and building products.
 
-Source: https://www.shubhamnarang.in/writing · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/writing · Markdown copy for AI assistants · Updated 2026-12-23
 
 Writing
 
@@ -225,7 +225,7 @@ The first essays are being written. Email me and I'll send a note when they're u
 
 > Fin Genie is a phone app for shared household spending: it reads bank SMS alerts through an iPhone Shortcut, files each payment, says what to act on this month, and keeps a Rule 1 watchlist of Indian stocks.
 
-Source: https://www.shubhamnarang.in/work/fingenie · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/work/fingenie · Markdown copy for AI assistants · Updated 2026-12-23
 
 [← All work](https://www.shubhamnarang.in/#work)
 
@@ -373,7 +373,7 @@ The Invest tab applies Phil Town's Rule 1 method to NSE and BSE stocks. Company 
 
 > PlanPro works out what a pharma plant must make and buy, how much and when, nets against stock it may actually use, and sends the shortages into buying.
 
-Source: https://www.shubhamnarang.in/work/planpro · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/work/planpro · Markdown copy for AI assistants · Updated 2026-12-23
 
 [← All work](https://www.shubhamnarang.in/#work)
 
@@ -565,7 +565,7 @@ What it shows
 
 > ProcessPro is a process-mining tool for procurement: it rebuilds every purchase order from the ERP, checks it against the ideal process, and shows where buying breaks the rules and what it costs.
 
-Source: https://www.shubhamnarang.in/work/processpro · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/work/processpro · Markdown copy for AI assistants · Updated 2026-12-23
 
 [← All work](https://www.shubhamnarang.in/#work)
 

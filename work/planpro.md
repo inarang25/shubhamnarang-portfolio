@@ -2,7 +2,7 @@
 
 > PlanPro works out what a pharma plant must make and buy, how much and when, nets against stock it may actually use, and sends the shortages into buying.
 
-Source: https://www.shubhamnarang.in/work/planpro · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/work/planpro · Markdown copy for AI assistants · Updated 2026-12-23
 
 [← All work](https://www.shubhamnarang.in/#work)
 

@@ -13,6 +13,7 @@ def head(title, desc, path, noindex=False):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="google-site-verification" content="PfkUwhh9W-6Mpg7SkP4wobpCoLTlkiYmoSPwKFxaOgo">
 {robots}<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{SITE}{path}">

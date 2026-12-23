@@ -2,7 +2,7 @@
 
 > ProcessPro is a process-mining tool for procurement: it rebuilds every purchase order from the ERP, checks it against the ideal process, and shows where buying breaks the rules and what it costs.
 
-Source: https://www.shubhamnarang.in/work/processpro · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/work/processpro · Markdown copy for AI assistants · Updated 2026-12-23
 
 [← All work](https://www.shubhamnarang.in/#work)
 

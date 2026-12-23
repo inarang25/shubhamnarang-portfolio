@@ -2,7 +2,7 @@
 
 > Notes and essays by Shubham Narang on data, AI, process and building products.
 
-Source: https://www.shubhamnarang.in/writing · Markdown copy for AI assistants · Updated 2026-12-22
+Source: https://www.shubhamnarang.in/writing · Markdown copy for AI assistants · Updated 2026-12-23
 
 Writing
 
