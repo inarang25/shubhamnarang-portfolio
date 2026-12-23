@@ -231,7 +231,7 @@ INDEX = head('Shubham Narang | Data, AI and products','Shubham Narang, Digital T
         </div>
         <div class="note">Screens show the app's demo mode with sample data.</div>
       </div>
-      <a class="media cover" href="/work/fingenie" aria-label="Fin Genie case study"><img src="/images/covers/fingenie.webp" width="1600" height="1000" alt="Three Fin Genie screens: monthly summary, insights to act on, and a bank SMS turned into a transaction" loading="lazy"></a>
+      <a class="media cover" href="/work/fingenie" aria-label="Fin Genie case study"><img src="/images/covers/fingenie.webp" width="1600" height="1000" alt="Three Fin Genie screens: monthly summary, a bank SMS turned into a transaction, and stock holdings against the Nifty 50" loading="lazy"></a>
     </article>
   </div>
 </section>
@@ -773,7 +773,8 @@ FG = head('Fin Genie case study | Shubham Narang','Fin Genie is a phone app for 
   <div class="mono">Investing</div>
   <div>
     <h2>Rule 1 investing for Indian stocks, built in.</h2>
-    <p>The Invest tab applies Phil Town's Rule 1 method to NSE and BSE stocks. Company figures come from a Screener.in Excel export that the app reads in the browser; prices update every trading day. The numbers cover the Moat and the price; Meaning and Management stay judgment calls, with prompts in each stock's notes.</p>
+    <p>The Invest tab applies Phil Town's Rule 1 method to NSE and BSE stocks. Company figures come from a Screener.in Excel export that the app reads in the browser; prices update every trading day. The numbers cover the Moat and the price; Meaning and Management stay judgment calls, with prompts in each stock's notes. The statuses are a checklist, not investment advice.</p>
+    <div style="margin-top:28px">{shot('invest','Buy and Mine','The Buy tab with the three conditions Rule 1 waits for, and the Mine tab with what the household holds.','Fin Genie Invest tab: a sample stock in the buy zone, and sample holdings with returns against the Nifty 50','fingenie')}</div>
     <div class="cards">
       <div><b>The Big Five</b>Return on capital, equity, earnings, sales and cash, each growing 10% a year or more over 10, 5, 3 and 1 years. Banks, lenders and insurers are judged on return on equity instead.</div>
       <div><b>Sticker and safety price</b>A fair value from growth and a future PE at a 15% yearly return, a buy price at half of it, and Payback Time at today's price.</div>
@@ -781,7 +782,7 @@ FG = head('Fin Genie case study | Shubham Narang','Fin Genie is a phone app for 
       <div><b>One status per stock</b>Buy, Buy zone, Hold, Sell, Not Rule 1 or No data, worked out by the same rules in the app and on the server.</div>
       <div><b>A wider hunting ground</b>The Nifty 50 in one tap. For the Next 50 and Midcap 150, a Screener screen runs first and only the companies that pass get uploaded.</div>
       <div><b>A check after market close</b>Every weekday a scheduled job rechecks the whole list and sends the status changes to Telegram.</div>
-      <div><b>A model portfolio scorecard</b>The Buy names as an equal-weight model, tracked against the Nifty 50 from the first update, with a weekly summary on Fridays.</div>
+      <div><b>Real buys and sells</b>Record real buys and sells; returns (XIRR after a year) against the same money in the Nifty 50. Statuses ignore what you hold.</div>
       <div><b>Stale files flagged</b>Rule 1 uses yearly figures, so a company's file is flagged once its next annual results are due.</div>
     </div>
     <div class="row" style="margin-top:28px">

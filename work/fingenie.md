@@ -89,16 +89,16 @@ The stack
 
 Fin Genie is a web app you add to the home screen from Safari. It installs like an app, runs full screen, and updates on every deploy.
 
-| Layer             | Choice                                                 | Why                                                                                                     |
-|-------------------|--------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
-| App               | React, TypeScript, Tailwind, Recharts; installable PWA | One codebase for both iPhones, no review queue                                                          |
-| Data and logins   | Supabase Postgres, Mumbai region                       | Row-level security keeps each household's data to its own members                                       |
-| Live sync         | Supabase Realtime                                      | A payment one partner makes shows on the other's phone                                                  |
-| SMS ingest        | Supabase Edge Function                                 | The Shortcut authenticates with a personal key only its owner can read                                  |
-| Daily stock check | pg_cron, Edge Functions, pg_net                        | Works in batches of 50 stocks so each call stays inside the function's CPU limit, then sends one digest |
-| Alerts            | Telegram bot                                           | Each person links their own bot; its token stays on the server                                          |
-| Hosting           | Vercel, at fingenie.shubhamnarang.in                   | Every push to main deploys                                                                              |
-| Tests             | Vitest                                                 | SMS parser, insight rules, statement import and the Rule 1 maths are tested as pure functions           |
+| Layer | Choice | Why |
+|----|----|----|
+| App | React, TypeScript, Tailwind, Recharts; installable PWA | One codebase for both iPhones, no review queue |
+| Data and logins | Supabase Postgres, Mumbai region | Row-level security keeps each household's data to its own members |
+| Live sync | Supabase Realtime | A payment one partner makes shows on the other's phone |
+| SMS ingest | Supabase Edge Function | The Shortcut authenticates with a personal key only its owner can read |
+| Daily stock check | pg_cron, Edge Functions, pg_net | Works in batches of 50 stocks so each call stays inside the function's CPU limit, then sends one digest |
+| Alerts | Telegram bot | Each person links their own bot; its token stays on the server |
+| Hosting | Vercel, at fingenie.shubhamnarang.in | Every push to main deploys |
+| Tests | Vitest | SMS parser, insight rules, statement import and the Rule 1 maths are tested as pure functions |
 
 What I learned
 
@@ -116,7 +116,11 @@ Investing
 
 ### Rule 1 investing for Indian stocks, built in.
 
-The Invest tab applies Phil Town's Rule 1 method to NSE and BSE stocks. Company figures come from a Screener.in Excel export that the app reads in the browser; prices update every trading day. The numbers cover the Moat and the price; Meaning and Management stay judgment calls, with prompts in each stock's notes.
+The Invest tab applies Phil Town's Rule 1 method to NSE and BSE stocks. Company figures come from a Screener.in Excel export that the app reads in the browser; prices update every trading day. The numbers cover the Moat and the price; Meaning and Management stay judgment calls, with prompts in each stock's notes. The statuses are a checklist, not investment advice.
+
+[![Fin Genie Invest tab: a sample stock in the buy zone, and sample holdings with returns against the Nifty 50](https://www.shubhamnarang.in/images/fingenie/invest.webp)](https://www.shubhamnarang.in/images/fingenie/invest.png)
+
+**Buy and Mine.** The Buy tab with the three conditions Rule 1 waits for, and the Mine tab with what the household holds.
 
 **The Big Five** Return on capital, equity, earnings, sales and cash, each growing 10% a year or more over 10, 5, 3 and 1 years. Banks, lenders and insurers are judged on return on equity instead.
 
@@ -130,7 +134,7 @@ The Invest tab applies Phil Town's Rule 1 method to NSE and BSE stocks. Company 
 
 **A check after market close** Every weekday a scheduled job rechecks the whole list and sends the status changes to Telegram.
 
-**A model portfolio scorecard** The Buy names as an equal-weight model, tracked against the Nifty 50 from the first update, with a weekly summary on Fridays.
+**Real buys and sells** Record real buys and sells; returns (XIRR after a year) against the same money in the Nifty 50. Statuses ignore what you hold.
 
 **Stale files flagged** Rule 1 uses yearly figures, so a company's file is flagged once its next annual results are due.
 

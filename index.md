@@ -82,7 +82,7 @@ React · TypeScript · Supabase · Vercel · iOS Shortcuts
 
 Screens show the app's demo mode with sample data.
 
-[![Three Fin Genie screens: monthly summary, insights to act on, and a bank SMS turned into a transaction](https://www.shubhamnarang.in/images/covers/fingenie.webp)](https://www.shubhamnarang.in/work/fingenie)
+[![Three Fin Genie screens: monthly summary, a bank SMS turned into a transaction, and stock holdings against the Nifty 50](https://www.shubhamnarang.in/images/covers/fingenie.webp)](https://www.shubhamnarang.in/work/fingenie)
 
 ### Enterprise transformation
 
