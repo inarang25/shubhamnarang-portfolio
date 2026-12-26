@@ -2,7 +2,7 @@
 
 > Shubham Narang, Digital Transformation Manager. Enterprise data and AI strategy, process mining, and products built end to end.
 
-Source: https://www.shubhamnarang.in/ · Markdown copy for AI assistants · Updated 2026-12-23
+Source: https://www.shubhamnarang.in/ · Markdown copy for AI assistants · Updated 2026-12-26
 
 ![Portrait of Shubham Narang](https://www.shubhamnarang.in/images/portrait-exec.webp)
 
@@ -89,6 +89,10 @@ Screens show the app's demo mode with sample data.
 Inside large organisations.
 
 - Project VihanMahindra Group · 2026 to nowBringing ten business functions onto one data platform, with the C-suite dashboards read by the CEO every month and the CIO every week.250+KPIs being unified
+
+- In-house BI platformMahindra GroupEnhancing the group’s own visualisation app, which replaces a licensed BI tool for about 500 potential users.₹20 Lyearly licences saved
+
+- Conversational analyticsMahindra GroupDescribing every BigQuery table and writing the prompts so business users can ask the data platform questions in plain language.In buildon BigQuery
 
 - demand.aiMahindra GroupAn ML engine that forecasts demand from market data, sentiment, rainfall and reservoir levels.Pilotin progress
 

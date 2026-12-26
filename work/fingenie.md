@@ -2,7 +2,7 @@
 
 > Fin Genie is a phone app for shared household spending: it reads bank SMS alerts through an iPhone Shortcut, files each payment, says what to act on this month, and keeps a Rule 1 watchlist of Indian stocks.
 
-Source: https://www.shubhamnarang.in/work/fingenie · Markdown copy for AI assistants · Updated 2026-12-23
+Source: https://www.shubhamnarang.in/work/fingenie · Markdown copy for AI assistants · Updated 2026-12-26
 
 [← All work](https://www.shubhamnarang.in/#work)
 
@@ -89,16 +89,16 @@ The stack
 
 Fin Genie is a web app you add to the home screen from Safari. It installs like an app, runs full screen, and updates on every deploy.
 
-| Layer | Choice | Why |
-|----|----|----|
-| App | React, TypeScript, Tailwind, Recharts; installable PWA | One codebase for both iPhones, no review queue |
-| Data and logins | Supabase Postgres, Mumbai region | Row-level security keeps each household's data to its own members |
-| Live sync | Supabase Realtime | A payment one partner makes shows on the other's phone |
-| SMS ingest | Supabase Edge Function | The Shortcut authenticates with a personal key only its owner can read |
-| Daily stock check | pg_cron, Edge Functions, pg_net | Works in batches of 50 stocks so each call stays inside the function's CPU limit, then sends one digest |
-| Alerts | Telegram bot | Each person links their own bot; its token stays on the server |
-| Hosting | Vercel, at fingenie.shubhamnarang.in | Every push to main deploys |
-| Tests | Vitest | SMS parser, insight rules, statement import and the Rule 1 maths are tested as pure functions |
+| Layer             | Choice                                                 | Why                                                                                                     |
+|-------------------|--------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| App               | React, TypeScript, Tailwind, Recharts; installable PWA | One codebase for both iPhones, no review queue                                                          |
+| Data and logins   | Supabase Postgres, Mumbai region                       | Row-level security keeps each household's data to its own members                                       |
+| Live sync         | Supabase Realtime                                      | A payment one partner makes shows on the other's phone                                                  |
+| SMS ingest        | Supabase Edge Function                                 | The Shortcut authenticates with a personal key only its owner can read                                  |
+| Daily stock check | pg_cron, Edge Functions, pg_net                        | Works in batches of 50 stocks so each call stays inside the function's CPU limit, then sends one digest |
+| Alerts            | Telegram bot                                           | Each person links their own bot; its token stays on the server                                          |
+| Hosting           | Vercel, at fingenie.shubhamnarang.in                   | Every push to main deploys                                                                              |
+| Tests             | Vitest                                                 | SMS parser, insight rules, statement import and the Rule 1 maths are tested as pure functions           |
 
 What I learned
 

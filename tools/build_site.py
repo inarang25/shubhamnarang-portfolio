@@ -112,6 +112,8 @@ def item(t, sub, d, m, msub='', href=None, thumb=None):
 PBI='https://app.powerbi.com/view?r='
 enterprise=[
  ('Project Vihan','Mahindra Group · 2026 to now','Bringing ten business functions onto one data platform, with the C-suite dashboards read by the CEO every month and the CIO every week.','250+','KPIs being unified'),
+ ('In-house BI platform','Mahindra Group','Enhancing the group\u2019s own visualisation app, which replaces a licensed BI tool for about 500 potential users.','₹20 L','yearly licences saved'),
+ ('Conversational analytics','Mahindra Group','Describing every BigQuery table and writing the prompts so business users can ask the data platform questions in plain language.','In build','on BigQuery'),
  ('demand.ai','Mahindra Group','An ML engine that forecasts demand from market data, sentiment, rainfall and reservoir levels.','Pilot','in progress'),
  ('Process &amp; analytics transformation','IBM · 2022 to 2026','Celonis process mining and Power BI for Fortune 500 clients in manufacturing, retail fuel and aerospace.','15%','efficiency gains'),
  ('Defence programme delivery','Larsen &amp; Toubro · 2017 to 2019','Delivery of a defence programme with DRDO, and digitised procurement and supplier evaluation that cut operating cost by 10%.','₹50 Cr','programme · 10% cost cut'),
@@ -838,7 +840,7 @@ ABOUT = head('About | Shubham Narang','About Shubham Narang: background, career,
   <div class="mono">Career</div>
   <div>
     <ol class="tl">
-      {tl('2026 to now','Digital Transformation Manager','Mahindra Group · Chandigarh','Enterprise data platform, C-suite dashboards and ML forecasting.')}
+      {tl('2026 to now','Digital Transformation Manager','Mahindra Group · Chandigarh','Enterprise data platform, C-suite dashboards, in-house BI, conversational AI and ML forecasting.')}
       {tl('2022 to 2026','Business Analytics Analyst','IBM · Noida','Process mining and analytics for Fortune 500 clients.')}
       {tl('2017 to 2019','Sr. Engineer, Data &amp; Delivery','Larsen &amp; Toubro, Defence','Defence programme delivery and procurement digitisation.')}
     </ol>

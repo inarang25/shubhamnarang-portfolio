@@ -14,6 +14,8 @@ Background: mechatronics engineer (UPES), defence programme delivery at Larsen &
 ## Enterprise transformation
 
 - Project Vihan: Bringing ten business functions onto one data platform, with the C-suite dashboards read by the CEO every month and the CIO every week.
+- In-house BI platform: Enhancing the group’s own visualisation app, which replaces a licensed BI tool for about 500 potential users.
+- Conversational analytics: Describing every BigQuery table and writing the prompts so business users can ask the data platform questions in plain language.
 - demand.ai: An ML engine that forecasts demand from market data, sentiment, rainfall and reservoir levels.
 - Process & analytics transformation: Celonis process mining and Power BI for Fortune 500 clients in manufacturing, retail fuel and aerospace.
 - Defence programme delivery: Delivery of a defence programme with DRDO, and digitised procurement and supplier evaluation that cut operating cost by 10%.

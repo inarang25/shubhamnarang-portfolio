@@ -227,8 +227,9 @@ def cv(prods):
             'name': 'Shubham Narang', 'label': 'Digital & AI Transformation Manager', 'email': CONTACT,
             'url': SITE + '/', 'image': SITE + '/images/portrait.png',
             'summary': 'Six years of experience driving digital and AI transformation across consulting and corporate '
-                       'environments. Currently leading a 250+ KPI intelligence suite and piloting an ML-based demand '
-                       'forecasting engine at Mahindra Group, working directly with the CEO and CIO. Previously delivered '
+                       'environments. Currently leading a 250+ KPI intelligence suite at Mahindra Group, working directly '
+                       'with the CEO and CIO, alongside conversational AI on the group\u2019s data platform and an ML demand '
+                       'forecasting pilot. Previously delivered '
                        'measurable transformation outcomes for Global Fortune 500 clients at IBM across manufacturing, '
                        'retail fuel and aerospace. Builds and ships products independently.',
             'location': {'city': 'Chandigarh', 'countryCode': 'IN'},
@@ -240,12 +241,13 @@ def cv(prods):
              'startDate': '2026-02',
              'highlights': [
                  'Leading Project Vihan: consolidating data from 10 business functions onto one data platform as the single '
-                 'source of truth for executive reporting; standardising 250+ KPIs, reviewed monthly with the CEO and weekly with the CIO',
-                 'Designing C-suite intelligence dashboards end to end: information architecture, visual hierarchy and how '
-                 'strategic insights are presented for executive decisions',
+                 'source of truth; standardising 250+ KPIs and designing the C-suite dashboards, reviewed monthly with the CEO and weekly with the CIO',
+                 'Enhancing the in-house visualisation application that replaces a licensed BI tool for about 500 potential '
+                 'users, avoiding up to Rs 20 lakh a year in licences',
+                 'Making the data platform conversational: studying each BigQuery table, then writing table and column '
+                 'descriptions and prompt instructions so business users can question the data in plain language',
                  'Piloting demand.ai, an ML-based demand forecasting engine using market data, sentiment and environmental '
-                 'signals such as rainfall and reservoir levels',
-                 'Engineering automated Power Query pipelines that replace manual ingestion across forecasting and reporting']},
+                 'signals such as rainfall and reservoir levels']},
             {'name': 'IBM', 'position': 'Business Analytics Analyst', 'location': 'Noida',
              'startDate': '2022-06', 'endDate': '2026-01',
              'highlights': [
@@ -274,8 +276,9 @@ def cv(prods):
         ],
         'skills': [
             {'name': 'Transformation & Strategy', 'keywords': ['Digital transformation', 'AI strategy', 'Business process redesign',
-                                                               'KPI governance', 'Executive dashboard design', 'Change management']},
-            {'name': 'Analytics & Delivery', 'keywords': ['Process mining (Celonis, PM4Py)', 'Power BI', 'Power Query', 'SQL',
+                                                               'KPI governance', 'Executive dashboard design', 'Change management',
+                                                               'Conversational AI and prompt engineering']},
+            {'name': 'Analytics & Delivery', 'keywords': ['Process mining (Celonis, PM4Py)', 'Power BI', 'Power Query', 'SQL', 'BigQuery',
                                                           'Python (pandas)', 'Streamlit', 'Agile/Scrum', 'Lean Six Sigma']},
             {'name': 'Platforms & Cloud', 'keywords': ['AWS', 'Google Cloud', 'Microsoft Power Platform', 'Odoo ERP',
                                                        'PostgreSQL', 'Docker']},
