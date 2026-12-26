@@ -2,7 +2,7 @@
 
 > Shubham Narang, Digital Transformation Manager. Enterprise data and AI strategy, process mining, and products built end to end.
 
-Source: https://www.shubhamnarang.in/ · Markdown copy for AI assistants · Updated 2026-12-23
+Source: https://www.shubhamnarang.in/ · Markdown copy for AI assistants · Updated 2026-12-26
 
 ![Portrait of Shubham Narang](https://www.shubhamnarang.in/images/portrait-exec.webp)
 
@@ -90,6 +90,10 @@ Inside large organisations.
 
 - Project VihanMahindra Group · 2026 to nowBringing ten business functions onto one data platform, with the C-suite dashboards read by the CEO every month and the CIO every week.250+KPIs being unified
 
+- In-house BI platformMahindra GroupEnhancing the group’s own visualisation app, which replaces a licensed BI tool for about 500 potential users.₹20 Lyearly licences saved
+
+- Conversational analyticsMahindra GroupDescribing every BigQuery table and writing the prompts so business users can ask the data platform questions in plain language.In buildon BigQuery
+
 - demand.aiMahindra GroupAn ML engine that forecasts demand from market data, sentiment, rainfall and reservoir levels.Pilotin progress
 
 - Process & analytics transformationIBM · 2022 to 2026Celonis process mining and Power BI for Fortune 500 clients in manufacturing, retail fuel and aerospace.15%efficiency gains
@@ -138,7 +142,7 @@ On making data useful at the top of an organisation, and on building products al
 
 > About Shubham Narang: background, career, education, skills and certifications.
 
-Source: https://www.shubhamnarang.in/about · Markdown copy for AI assistants · Updated 2026-12-23
+Source: https://www.shubhamnarang.in/about · Markdown copy for AI assistants · Updated 2026-12-26
 
 About
 
@@ -154,7 +158,7 @@ Hi, I'm Shubham!
 
 Career
 
-1.  2026 to now**Digital Transformation Manager** Mahindra Group · ChandigarhEnterprise data platform, C-suite dashboards and ML forecasting.
+1.  2026 to now**Digital Transformation Manager** Mahindra Group · ChandigarhEnterprise data platform, C-suite dashboards, in-house BI, conversational AI and ML forecasting.
 2.  2022 to 2026**Business Analytics Analyst** IBM · NoidaProcess mining and analytics for Fortune 500 clients.
 3.  2017 to 2019**Sr. Engineer, Data & Delivery** Larsen & Toubro, DefenceDefence programme delivery and procurement digitisation.
 
@@ -191,7 +195,7 @@ Certifications
 
 > Notes and essays by Shubham Narang on data, AI, process and building products.
 
-Source: https://www.shubhamnarang.in/writing · Markdown copy for AI assistants · Updated 2026-12-23
+Source: https://www.shubhamnarang.in/writing · Markdown copy for AI assistants · Updated 2026-12-26
 
 Writing
 
@@ -225,7 +229,7 @@ The first essays are being written. Email me and I'll send a note when they're u
 
 > Fin Genie is a phone app for shared household spending: it reads bank SMS alerts through an iPhone Shortcut, files each payment, says what to act on this month, and keeps a Rule 1 watchlist of Indian stocks.
 
-Source: https://www.shubhamnarang.in/work/fingenie · Markdown copy for AI assistants · Updated 2026-12-23
+Source: https://www.shubhamnarang.in/work/fingenie · Markdown copy for AI assistants · Updated 2026-12-26
 
 [← All work](https://www.shubhamnarang.in/#work)
 
@@ -312,16 +316,16 @@ The stack
 
 Fin Genie is a web app you add to the home screen from Safari. It installs like an app, runs full screen, and updates on every deploy.
 
-| Layer | Choice | Why |
-|----|----|----|
-| App | React, TypeScript, Tailwind, Recharts; installable PWA | One codebase for both iPhones, no review queue |
-| Data and logins | Supabase Postgres, Mumbai region | Row-level security keeps each household's data to its own members |
-| Live sync | Supabase Realtime | A payment one partner makes shows on the other's phone |
-| SMS ingest | Supabase Edge Function | The Shortcut authenticates with a personal key only its owner can read |
-| Daily stock check | pg_cron, Edge Functions, pg_net | Works in batches of 50 stocks so each call stays inside the function's CPU limit, then sends one digest |
-| Alerts | Telegram bot | Each person links their own bot; its token stays on the server |
-| Hosting | Vercel, at fingenie.shubhamnarang.in | Every push to main deploys |
-| Tests | Vitest | SMS parser, insight rules, statement import and the Rule 1 maths are tested as pure functions |
+| Layer             | Choice                                                 | Why                                                                                                     |
+|-------------------|--------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| App               | React, TypeScript, Tailwind, Recharts; installable PWA | One codebase for both iPhones, no review queue                                                          |
+| Data and logins   | Supabase Postgres, Mumbai region                       | Row-level security keeps each household's data to its own members                                       |
+| Live sync         | Supabase Realtime                                      | A payment one partner makes shows on the other's phone                                                  |
+| SMS ingest        | Supabase Edge Function                                 | The Shortcut authenticates with a personal key only its owner can read                                  |
+| Daily stock check | pg_cron, Edge Functions, pg_net                        | Works in batches of 50 stocks so each call stays inside the function's CPU limit, then sends one digest |
+| Alerts            | Telegram bot                                           | Each person links their own bot; its token stays on the server                                          |
+| Hosting           | Vercel, at fingenie.shubhamnarang.in                   | Every push to main deploys                                                                              |
+| Tests             | Vitest                                                 | SMS parser, insight rules, statement import and the Rule 1 maths are tested as pure functions           |
 
 What I learned
 
@@ -377,7 +381,7 @@ The Invest tab applies Phil Town's Rule 1 method to NSE and BSE stocks. Company 
 
 > PlanPro works out what a pharma plant must make and buy, how much and when, nets against stock it may actually use, and sends the shortages into buying.
 
-Source: https://www.shubhamnarang.in/work/planpro · Markdown copy for AI assistants · Updated 2026-12-23
+Source: https://www.shubhamnarang.in/work/planpro · Markdown copy for AI assistants · Updated 2026-12-26
 
 [← All work](https://www.shubhamnarang.in/#work)
 
@@ -528,16 +532,16 @@ For SAP readers
 
 ### Every object, mapped to SAP.
 
-| Step | Here | In SAP |
-|----|----|----|
-| Forecast | Weekly forecast by product | Planned independent requirements · MD61 |
-| Orders consume forecast | Plan the larger of forecast and orders | Planning strategy 40 |
-| Recipe | Bill of materials and operations in Odoo | BOM CS01 · master recipe C201 |
-| MRP run | Planning engine reading Odoo | MD01 · stock/requirements list MD04 |
-| Stock status | Quarantine / Stock / On hold / Rejected | Quality inspection / unrestricted / blocked |
-| Exceptions | Monday list | Exception messages · MD06 |
-| Capacity | Load per work centre and week | CM01 · CM25 |
-| Into buying | Requisition → purchase order | EBAN · ME59N · EKKO / EKPO |
+| Step                    | Here                                     | In SAP                                      |
+|-------------------------|------------------------------------------|---------------------------------------------|
+| Forecast                | Weekly forecast by product               | Planned independent requirements · MD61     |
+| Orders consume forecast | Plan the larger of forecast and orders   | Planning strategy 40                        |
+| Recipe                  | Bill of materials and operations in Odoo | BOM CS01 · master recipe C201               |
+| MRP run                 | Planning engine reading Odoo             | MD01 · stock/requirements list MD04         |
+| Stock status            | Quarantine / Stock / On hold / Rejected  | Quality inspection / unrestricted / blocked |
+| Exceptions              | Monday list                              | Exception messages · MD06                   |
+| Capacity                | Load per work centre and week            | CM01 · CM25                                 |
+| Into buying             | Requisition → purchase order             | EBAN · ME59N · EKKO / EKPO                  |
 
 What it shows
 
@@ -569,7 +573,7 @@ What it shows
 
 > ProcessPro is a process-mining tool for procurement: it rebuilds every purchase order from the ERP, checks it against the ideal process, and shows where buying breaks the rules and what it costs.
 
-Source: https://www.shubhamnarang.in/work/processpro · Markdown copy for AI assistants · Updated 2026-12-23
+Source: https://www.shubhamnarang.in/work/processpro · Markdown copy for AI assistants · Updated 2026-12-26
 
 [← All work](https://www.shubhamnarang.in/#work)
 
@@ -724,14 +728,14 @@ For SAP readers
 
 ### Every object, mapped to SAP.
 
-| Step | In Odoo | In SAP |
-|----|----|----|
-| Request | Purchase requisition (custom module) | EBAN |
-| Order | purchase_order / purchase_order_line | EKKO / EKPO |
-| Approval | Two-step approval, read from change history | Release strategy |
-| Quality release | Quarantine → Stock transfer | QM usage decision |
-| Invoice | Vendor bill | MIRO · RBKP |
-| Change history | mail_message / mail_tracking_value | CDHDR / CDPOS |
+| Step            | In Odoo                                     | In SAP            |
+|-----------------|---------------------------------------------|-------------------|
+| Request         | Purchase requisition (custom module)        | EBAN              |
+| Order           | purchase_order / purchase_order_line        | EKKO / EKPO       |
+| Approval        | Two-step approval, read from change history | Release strategy  |
+| Quality release | Quarantine → Stock transfer                 | QM usage decision |
+| Invoice         | Vendor bill                                 | MIRO · RBKP       |
+| Change history  | mail_message / mail_tracking_value          | CDHDR / CDPOS     |
 
 What it shows
 

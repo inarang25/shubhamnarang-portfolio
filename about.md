@@ -2,7 +2,7 @@
 
 > About Shubham Narang: background, career, education, skills and certifications.
 
-Source: https://www.shubhamnarang.in/about · Markdown copy for AI assistants · Updated 2026-12-23
+Source: https://www.shubhamnarang.in/about · Markdown copy for AI assistants · Updated 2026-12-26
 
 About
 
@@ -18,7 +18,7 @@ Hi, I'm Shubham!
 
 Career
 
-1.  2026 to now**Digital Transformation Manager** Mahindra Group · ChandigarhEnterprise data platform, C-suite dashboards and ML forecasting.
+1.  2026 to now**Digital Transformation Manager** Mahindra Group · ChandigarhEnterprise data platform, C-suite dashboards, in-house BI, conversational AI and ML forecasting.
 2.  2022 to 2026**Business Analytics Analyst** IBM · NoidaProcess mining and analytics for Fortune 500 clients.
 3.  2017 to 2019**Sr. Engineer, Data & Delivery** Larsen & Toubro, DefenceDefence programme delivery and procurement digitisation.
 

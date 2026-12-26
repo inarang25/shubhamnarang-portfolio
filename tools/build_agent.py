@@ -227,8 +227,9 @@ def cv(prods):
             'name': 'Shubham Narang', 'label': 'Digital & AI Transformation Manager', 'email': CONTACT,
             'url': SITE + '/', 'image': SITE + '/images/portrait.png',
             'summary': 'Six years of experience driving digital and AI transformation across consulting and corporate '
-                       'environments. Currently leading a 250+ KPI intelligence suite and piloting an ML-based demand '
-                       'forecasting engine at Mahindra Group, working directly with the CEO and CIO. Previously delivered '
+                       'environments. Currently leading a 250+ KPI intelligence suite at Mahindra Group, working directly '
+                       'with the CEO and CIO, alongside conversational AI on the group\u2019s data platform and an ML demand '
+                       'forecasting pilot. Previously delivered '
                        'measurable transformation outcomes for Global Fortune 500 clients at IBM across manufacturing, '
                        'retail fuel and aerospace. Builds and ships products independently.',
             'location': {'city': 'Chandigarh', 'countryCode': 'IN'},
@@ -239,13 +240,15 @@ def cv(prods):
             {'name': 'Mahindra Group', 'position': 'Manager, Digital & AI Transformation', 'location': 'Chandigarh',
              'startDate': '2026-02',
              'highlights': [
-                 'Leading Project Vihan: consolidating data from 10 business functions onto one data platform as the single '
-                 'source of truth for executive reporting; standardising 250+ KPIs, reviewed monthly with the CEO and weekly with the CIO',
-                 'Designing C-suite intelligence dashboards end to end: information architecture, visual hierarchy and how '
-                 'strategic insights are presented for executive decisions',
-                 'Piloting demand.ai, an ML-based demand forecasting engine using market data, sentiment and environmental '
-                 'signals such as rainfall and reservoir levels',
-                 'Engineering automated Power Query pipelines that replace manual ingestion across forecasting and reporting']},
+                 'Lead Project Vihan, the group\u2019s single source of truth for executive decisions: unifying data from 10 '
+                 'business functions on BigQuery and governing 250+ KPIs behind C-suite dashboards reviewed monthly by the CEO '
+                 'and weekly by the CIO',
+                 'Drive the shift from a licensed BI tool to Mahindra\u2019s in-house visualisation platform for about 500 users, '
+                 'eliminating up to Rs 20 lakh in annual licence spend and bringing analytics capability in-house',
+                 'Pioneer conversational AI on the enterprise data platform: engineer the semantic layer (table and column '
+                 'definitions across BigQuery) and the prompts that let business leaders query enterprise data in plain English',
+                 'Spearhead demand.ai, an ML demand forecasting engine fusing market data, sentiment and climate signals such as '
+                 'rainfall and reservoir levels']},
             {'name': 'IBM', 'position': 'Business Analytics Analyst', 'location': 'Noida',
              'startDate': '2022-06', 'endDate': '2026-01',
              'highlights': [
@@ -274,8 +277,9 @@ def cv(prods):
         ],
         'skills': [
             {'name': 'Transformation & Strategy', 'keywords': ['Digital transformation', 'AI strategy', 'Business process redesign',
-                                                               'KPI governance', 'Executive dashboard design', 'Change management']},
-            {'name': 'Analytics & Delivery', 'keywords': ['Process mining (Celonis, PM4Py)', 'Power BI', 'Power Query', 'SQL',
+                                                               'KPI governance', 'Executive dashboard design', 'Change management',
+                                                               'Conversational AI and prompt engineering']},
+            {'name': 'Analytics & Delivery', 'keywords': ['Process mining (Celonis, PM4Py)', 'Power BI', 'Power Query', 'SQL', 'BigQuery',
                                                           'Python (pandas)', 'Streamlit', 'Agile/Scrum', 'Lean Six Sigma']},
             {'name': 'Platforms & Cloud', 'keywords': ['AWS', 'Google Cloud', 'Microsoft Power Platform', 'Odoo ERP',
                                                        'PostgreSQL', 'Docker']},
