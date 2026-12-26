@@ -240,14 +240,15 @@ def cv(prods):
             {'name': 'Mahindra Group', 'position': 'Manager, Digital & AI Transformation', 'location': 'Chandigarh',
              'startDate': '2026-02',
              'highlights': [
-                 'Leading Project Vihan: consolidating data from 10 business functions onto one data platform as the single '
-                 'source of truth; standardising 250+ KPIs and designing the C-suite dashboards, reviewed monthly with the CEO and weekly with the CIO',
-                 'Enhancing the in-house visualisation application that replaces a licensed BI tool for about 500 potential '
-                 'users, avoiding up to Rs 20 lakh a year in licences',
-                 'Making the data platform conversational: studying each BigQuery table, then writing table and column '
-                 'descriptions and prompt instructions so business users can question the data in plain language',
-                 'Piloting demand.ai, an ML-based demand forecasting engine using market data, sentiment and environmental '
-                 'signals such as rainfall and reservoir levels']},
+                 'Lead Project Vihan, the group\u2019s single source of truth for executive decisions: unifying data from 10 '
+                 'business functions on BigQuery and governing 250+ KPIs behind C-suite dashboards reviewed monthly by the CEO '
+                 'and weekly by the CIO',
+                 'Drive the shift from a licensed BI tool to Mahindra\u2019s in-house visualisation platform for about 500 users, '
+                 'eliminating up to Rs 20 lakh in annual licence spend and bringing analytics capability in-house',
+                 'Pioneer conversational AI on the enterprise data platform: engineer the semantic layer (table and column '
+                 'definitions across BigQuery) and the prompts that let business leaders query enterprise data in plain English',
+                 'Spearhead demand.ai, an ML demand forecasting engine fusing market data, sentiment and climate signals such as '
+                 'rainfall and reservoir levels']},
             {'name': 'IBM', 'position': 'Business Analytics Analyst', 'location': 'Noida',
              'startDate': '2022-06', 'endDate': '2026-01',
              'highlights': [
